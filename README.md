@@ -1,6 +1,6 @@
 # 🎓 Portal Simulasi UTBK-SNBT Lengkap — 7 Subtes Resmi SNPMB
 
-Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaScript murni (*Single-File Web App*) yang dirancang untuk latihan bertahap setiap minggu sesuai kerangka resmi (**Framework**) SNPMB.
+Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaScript murni yang dirancang untuk latihan bertahap setiap minggu sesuai kerangka resmi (**Framework**) SNPMB.
 
 🌐 **Akses Live Website:** `https://hylmi123.github.io/Simulasi_UTBK-SNBT/`
 
@@ -8,7 +8,7 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 
 ## ✨ Fitur Utama
 
-- **7 Subtes Resmi UTBK-SNBT Lengkap (165+ Soal HOTS):**
+- **7 Subtes Resmi UTBK-SNBT Lengkap (660 Soal HOTS untuk empat minggu):**
   1. **Penalaran Umum (PU)** — 35 Soal | 30 Menit
   2. **Pengetahuan dan Pemahaman Umum (PPU)** — 20 Soal | 15 Menit
   3. **Pemahaman Bacaan dan Menulis (PBM)** — 20 Soal | 25 Menit
@@ -22,6 +22,10 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 - **Dua Mode Pengerjaan:**
   - ⏱ **Mode Tryout Berwaktu:** Simulasi tekanan waktu standar UTBK lengkap dengan fitur Jeda (*Pause*).
   - 🌿 **Mode Santai Tanpa Timer:** Fokus pendalaman konsep tanpa batas waktu.
+- **Full Tryout Marathon (195 Menit):** Tujuh subtes berjalan berurutan memakai alokasi waktu resmi, tanpa jeda atau akses kembali ke subtes sebelumnya; jawaban tersimpan dan perpindahan berlangsung otomatis.
+- **Variasi Bentuk Soal:** Renderer mendukung pilihan ganda, tabel pilihan majemuk benar/salah, dan isian singkat.
+- **Diagnostik Topik:** Hasil menampilkan hingga tiga kategori dengan persentase kesalahan tertinggi dan tautan ke materi subtes terkait.
+- **Aksesibilitas Bacaan:** Preferensi mode gelap dan ukuran stimulus Normal, Besar, atau Ekstra Besar disimpan di peramban.
 - **Evaluasi & Pembahasan Lengkap:** Menampilkan skor skala 100, estimasi skor IRT (200–1000), analisis performa per kategori materi, pembahasan detail setiap soal, **Kartu Rapor Siap Salin**, serta fitur **Cetak / Simpan PDF Pembahasan**.
 - **Bookmark Soal Sulit:** Menyimpan soal-soal penting dari tiap minggu untuk diulas kembali kapan saja.
 
@@ -30,8 +34,15 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ## 📂 Struktur Repositori
 
 ```text
-├── index.html      # Aplikasi utama (HTML, CSS, Bank Soal, Materi, & Logika JS)
-└── README.md       # Dokumentasi proyek
+├── index.html          # UI, CSS, renderer soal, timer, dan analitik
+├── js/
+│   ├── materi.js          # Materi dan contoh terapan tujuh subtes
+│   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
+│   ├── soal-minggu1.js    # Bank soal Minggu 1
+│   ├── soal-minggu2.js    # Bank soal Minggu 2
+│   ├── soal-minggu3.js    # Bank soal Minggu 3
+│   └── soal-minggu4.js    # Bank soal Minggu 4
+└── README.md           # Dokumentasi proyek
 ```
 
 ---
@@ -42,21 +53,9 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 Unduh atau *clone* repositori ini, lalu buka file `index.html` langsung menggunakan peramban (*browser*) modern seperti Google Chrome, Microsoft Edge, Safari, atau Firefox.
 
 ### 2. Menambahkan Paket Soal Minggu Berikutnya
-Seluruh soal tersimpan rapi di dalam objek `bankSoal` pada bagian `<script>` di `index.html` dengan struktur:
+Bank soal berada di direktori `js/` dan dimuat oleh `index.html` sebelum logika aplikasi. Setiap paket berisi jumlah soal sesuai proporsi tujuh subtes: PU 35, PPU 20, PBM 20, PK 20, LBI 30, LBE 20, dan PM 20. Modul generator membentuk soal ke format yang digunakan aplikasi; file mingguan menentukan paket yang dimuat.
 
-```javascript
-const bankSoal = {
-  PU: {
-    minggu1: [ /* 35 soal aktif */ ],
-    minggu2: [ /* Tempelkan array soal Minggu 2 di sini */ ],
-    minggu3: [],
-    minggu4: []
-  },
-  // ... PPU, PBM, PK, LBI, LBE, PM
-};
-```
-
-Untuk merilis soal **Minggu 2, Minggu 3, atau Minggu 4**, cukup edit file `index.html`, tambahkan daftar objek soal pada array minggu yang dituju, lalu lakukan *commit* perubahan. GitHub Pages akan memperbarui halaman secara otomatis dalam 1–2 menit.
+Materi di `js/materi.js` mencakup rangkuman serta contoh soal terapan dan pembahasan untuk tiap subtes. Muat seluruh modul data sebelum logika aplikasi. Perubahan pada file-file tersebut akan dipublikasikan bersama situs GitHub Pages.
 
 ---
 
