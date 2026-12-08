@@ -2,7 +2,7 @@
 
 Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaScript murni (*Single-File Web App*) yang dirancang untuk latihan bertahap setiap minggu sesuai kerangka resmi (**Framework**) SNPMB.
 
-🌐 **Akses Live Website:** ``
+🌐 **Akses Live Website:** `https://hylmi123.github.io/Simulasi_UTBK-SNBT/`
 
 ---
 
