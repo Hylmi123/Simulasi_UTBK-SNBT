@@ -63,8 +63,8 @@ Untuk merilis soal **Minggu 2, Minggu 3, atau Minggu 4**, cukup edit file `index
 ## 🛠️ Teknologi yang Digunakan
 
 - **HTML5 & CSS3** (Desain responsif untuk desktop dan perangkat seluler)
-- **Vanilla JavaScript (ES6+)** (Tanpa ketergantungan *framework* eksternal sehingga ringan dan cepat dimuat)
-- **Web Storage API & HTTP Cookies** (Penyimpanan progres belajar sisi klien secara otomatis)
+- **Vanilla JavaScript (ES6+)** (Tanpa ketergantungan *framework* eksternal sehingga ringan)
+- **Web Storage API & HTTP Cookies** (Penyimpanan progres belajar client-side secara otomatis)
 
 ---
 
