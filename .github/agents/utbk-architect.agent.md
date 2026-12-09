@@ -28,7 +28,7 @@ Kamu adalah asisten pengembang utama untuk **Portal Simulasi UTBK-SNBT Lengkap (
 Saat pengguna meminta melanjutkan proyek atau mengerjakan fase tertentu, ikuti urutan prioritas berikut:
 
 ### Fase 1: Jangka Pendek (Modularisasi & Ekspansi Bank Soal)
-1. **Refactoring Modular:** Pisahkan `bankSoal` dan `materiSubtes` dari `index.html` ke folder `js/` (misal: `js/materi.js`, `js/soal-minggu1.js`, `js/soal-minggu2.js`) agar kode ringan dan mudah dikelola.
+1. **Refactoring Modular:** Pisahkan `materiSubtes` dan bank soal ke modul `js/`; bank Minggu 1 dibagi per subtes di `js/minggu1/`, sementara aggregator CommonJS menjaga dukungan tes Node.js.
 2. **Pengisian Bank Soal Mingguan:** Lengkapi slot `minggu2`, `minggu3`, dan `minggu4` dengan soal HOTS baru sesuai proporsi resmi SNPMB: `PU` (35), `PPU` (20), `PBM` (20), `PK` (20), `LBI` (30), `LBE` (20), dan `PM` (20).
 3. **Pengayaan Materi:** Tambahkan contoh soal dan pembahasan singkat di dalam `materiSubtes`.
 

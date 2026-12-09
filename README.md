@@ -46,7 +46,15 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ├── js/
 │   ├── materi.js          # Materi dan contoh terapan tujuh subtes
 │   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
-│   ├── soal-minggu1.js    # Bank soal Minggu 1
+│   ├── soal-minggu1.js    # Aggregator CommonJS untuk paket Minggu 1
+│   ├── minggu1/
+│   │   ├── pu.js          # Bank soal PU Minggu 1
+│   │   ├── ppu.js         # Bank soal PPU Minggu 1
+│   │   ├── pbm.js         # Bank soal PBM Minggu 1
+│   │   ├── pk.js          # Bank soal PK Minggu 1
+│   │   ├── lbi.js         # Bank soal LBI Minggu 1
+│   │   ├── lbe.js         # Bank soal LBE Minggu 1
+│   │   └── pm.js          # Bank soal PM Minggu 1
 │   ├── soal-minggu2.js    # Bank soal Minggu 2
 │   ├── soal-minggu3.js    # Bank soal Minggu 3
 │   └── soal-minggu4.js    # Bank soal Minggu 4
@@ -69,7 +77,13 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ```text
 index.html
 ├── js/materi.js          → window.materiSubtes
-├── js/soal-minggu1.js    → window.bankSoal (inisialisasi paket minggu 1)
+├── js/minggu1/pu.js      ┐
+├── js/minggu1/ppu.js     │
+├── js/minggu1/pbm.js     │ → melengkapi window.bankSoal untuk minggu 1
+├── js/minggu1/pk.js      │
+├── js/minggu1/lbi.js     │
+├── js/minggu1/lbe.js     │
+├── js/minggu1/pm.js      ┘
 ├── js/soal-generator.js  → window.UTBKSoalFactory
 ├── js/soal-minggu2.js    → menambahkan paket minggu 2
 ├── js/soal-minggu3.js    → menambahkan paket minggu 3
@@ -80,7 +94,7 @@ manifest.json → nama, ikon, dan pengaturan aplikasi terpasang
 sw.js         → cache aset aplikasi dan fallback navigasi offline
 ```
 
-Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; jangan memuat generator atau paket minggu 2–4 sebelum dependensinya. Berkas generator dan bank soal juga menyediakan ekspor CommonJS agar bisa diuji melalui Node.js, sementara pemuatan situs tetap menggunakan global `window`.
+Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu 2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip klasik.
 
 ---
 

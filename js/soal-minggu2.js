@@ -22,12 +22,7 @@
       throw new Error(`Data subtes ${subtestCode} tidak ditemukan di bank soal.`);
     }
 
-    target.bankSoal[subtestCode] = {
-      minggu1: subtest.minggu1,
-      minggu2: weekQuestions[subtestCode],
-      minggu3: subtest.minggu3,
-      minggu4: subtest.minggu4
-    };
+    subtest.minggu2 = weekQuestions[subtestCode];
   });
 
   if (isCommonJS) {

@@ -6,7 +6,13 @@ const vm = require("node:vm");
 
 const expectedCounts = { PU: 35, PPU: 20, PBM: 20, PK: 20, LBI: 30, LBE: 20, PM: 20 };
 const browserScriptFiles = [
-  "soal-minggu1.js",
+  "minggu1/pu.js",
+  "minggu1/ppu.js",
+  "minggu1/pbm.js",
+  "minggu1/pk.js",
+  "minggu1/lbi.js",
+  "minggu1/lbe.js",
+  "minggu1/pm.js",
   "soal-generator.js",
   "soal-minggu2.js",
   "soal-minggu3.js",
@@ -53,6 +59,17 @@ test("CommonJS bank modules export all 660 weekly questions", () => {
   assert.strictEqual(require("../js/soal-minggu1.js"), bank);
   assert.strictEqual(require("../js/soal-minggu2.js"), bank);
   assert.strictEqual(require("../js/soal-minggu3.js"), bank);
+  for (const [code, fileName] of Object.entries({
+    PU: "pu",
+    PPU: "ppu",
+    PBM: "pbm",
+    PK: "pk",
+    LBI: "lbi",
+    LBE: "lbe",
+    PM: "pm"
+  })) {
+    assert.strictEqual(require(`../js/minggu1/${fileName}.js`), bank[code]);
+  }
 });
 
 test("bank modules populate the browser global when loaded as classic scripts", () => {
@@ -64,4 +81,14 @@ test("bank modules populate the browser global when loaded as classic scripts", 
 
   assertQuestionBank(context.window.bankSoal);
   assert.equal(typeof context.window.UTBKSoalFactory.createWeek, "function");
+});
+
+test("Week 1 bank modules and aggregator stay below the 500-line limit", () => {
+  const moduleFiles = ["pu", "ppu", "pbm", "pk", "lbi", "lbe", "pm"];
+  for (const fileName of moduleFiles) {
+    const source = fs.readFileSync(path.join(__dirname, "..", "js", "minggu1", `${fileName}.js`), "utf8");
+    assert.ok(source.split("\n").length < 500, `${fileName}.js must stay below 500 lines`);
+  }
+  const aggregator = fs.readFileSync(path.join(__dirname, "..", "js", "soal-minggu1.js"), "utf8");
+  assert.ok(aggregator.split("\n").length < 60, "soal-minggu1.js must stay below 60 lines");
 });
