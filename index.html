@@ -260,7 +260,8 @@
         padding: 0 !important;
       }
     }
-    .hidden {
+    .hidden,
+    [hidden] {
       display: none !important;
     }
   </style>
@@ -311,7 +312,7 @@
 
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 flex-1">
       <!-- Banner Lanjutkan Sesi (Hanya tampil jika ada sesi aktif dengan progres nyata) -->
-      <div id="resume-session-banner" class="hidden bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div id="active-session-banner" class="hidden bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
@@ -1794,7 +1795,7 @@
       }
 
       // Cek logika akurat Banner "Lanjutkan Sesi"
-      const banner = document.getElementById("resume-session-banner");
+      const banner = document.getElementById("active-session-banner");
       if (banner) {
         if (hasMeaningfulSessionProgress(db.activeSession)) {
           const s = db.activeSession;
