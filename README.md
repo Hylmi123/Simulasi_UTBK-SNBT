@@ -50,8 +50,37 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 │   ├── soal-minggu2.js    # Bank soal Minggu 2
 │   ├── soal-minggu3.js    # Bank soal Minggu 3
 │   └── soal-minggu4.js    # Bank soal Minggu 4
+├── tests/
+│   ├── bank-soal.test.js       # Kuota, skema, dan kompatibilitas bank soal
+│   └── soal-generator.test.js  # Validasi pembentuk soal
+├── .github/
+│   ├── agents/utbk-architect.agent.md # Panduan agent repositori
+│   └── workflows/ci.yml               # Lint dan tes otomatis
+├── package.json         # Perintah QA dan dependensi pengembangan
+├── package-lock.json    # Versi dependensi yang terkunci
+├── eslint.config.mjs    # Aturan lint untuk browser dan Node.js
 └── README.md           # Dokumentasi proyek
 ```
+
+## 🧩 Arsitektur & Urutan Pemuatan Modul
+
+`index.html` tetap menjadi aplikasi statis utama dan memuat berkas JavaScript sebagai skrip klasik berurutan. Data soal dan materi tersedia di global browser sebelum logika UI dijalankan:
+
+```text
+index.html
+├── js/materi.js          → window.materiSubtes
+├── js/soal-minggu1.js    → window.bankSoal (inisialisasi paket minggu 1)
+├── js/soal-generator.js  → window.UTBKSoalFactory
+├── js/soal-minggu2.js    → menambahkan paket minggu 2
+├── js/soal-minggu3.js    → menambahkan paket minggu 3
+├── js/soal-minggu4.js    → menambahkan paket minggu 4
+└── skrip aplikasi inline → StorageEngine, navigasi, timer, renderer, dan evaluasi
+
+manifest.json → nama, ikon, dan pengaturan aplikasi terpasang
+sw.js         → cache aset aplikasi dan fallback navigasi offline
+```
+
+Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; jangan memuat generator atau paket minggu 2–4 sebelum dependensinya. Berkas generator dan bank soal juga menyediakan ekspor CommonJS agar bisa diuji melalui Node.js, sementara pemuatan situs tetap menggunakan global `window`.
 
 ---
 
@@ -65,7 +94,19 @@ Bank soal berada di direktori `js/` dan dimuat oleh `index.html` sebelum logika 
 
 Materi di `js/materi.js` mencakup rangkuman serta contoh soal terapan dan pembahasan untuk tiap subtes. Muat seluruh modul data sebelum logika aplikasi. Perubahan pada file-file tersebut akan dipublikasikan bersama situs GitHub Pages.
 
-### 3. Pemasangan & Penggunaan Offline
+### 3. Lingkungan Pengembangan & Pengujian
+Gunakan **Node.js 18.18 atau lebih baru** dan npm. Aplikasi tidak memerlukan proses build atau berkas environment khusus; dependensi QA dikunci di `package-lock.json`. Setelah clone, jalankan:
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run validate
+```
+
+`npm test` menjalankan tes bawaan Node.js untuk generator dan bank soal, `npm run lint` memeriksa JavaScript dengan ESLint, dan `npm run validate` menjalankan keduanya. CI GitHub menjalankan instalasi terkunci, lint, dan tes pada setiap push ke `main` serta pull request menuju `main`.
+
+### 4. Pemasangan & Penggunaan Offline
 Buka situs melalui HTTPS GitHub Pages saat online, lalu gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Setelah service worker aktif dan halaman dibuka satu kali saat online, app shell dan paket soal disediakan dari cache ketika offline. Tautan tantangan memakai parameter `subtest` dan `week`, misalnya `?subtest=PU&week=minggu2`.
 
 ---

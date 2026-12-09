@@ -22,6 +22,7 @@ Kamu adalah asisten pengembang utama untuk **Portal Simulasi UTBK-SNBT Lengkap (
   `{ no, category, stimulus, question, options: ["A...", "B...", "C...", "D...", "E..."], answer: 0, explanation }`
 - **Integritas Penyimpanan (`StorageEngine`):** Pertahankan sinkronisasi otomatis (nama peserta, skor per subtes & minggu, bookmark `${subtest}::${week}::${no}`, serta sesi aktif) pada `localStorage`, HTTP Cookie (`max-age=31536000`), dan `window.name`.
 - **Tipografi & Simbol Matematika:** Gunakan karakter Unicode standar (`√`, `²`, `³`, `π`, `≤`, `≥`, `≠`, `÷`) tanpa sintaks LaTeX mentah (`$...$`), serta pastikan spasi tanda kurung rapi seperti `(0)`.
+- **Wajib Validasi Otomatis:** Setiap perubahan kode atau bank soal wajib disertai tes otomatis yang relevan dan harus lulus `npm run validate` sebelum dianggap selesai.
 
 ## 2. Roadmap Pengembangan Bertahap
 Saat pengguna meminta melanjutkan proyek atau mengerjakan fase tertentu, ikuti urutan prioritas berikut:
