@@ -21,7 +21,7 @@
       {
         id: "LBI-W1-02",
         topic: "Teks Saintek: Mekanisme Trofik",
-        stimulus: "Merujuk pada bacaan mikroplastik di perairan Indonesia (paragraf [3] dan [4]).",
+        stimulus: "<b>[1]</b> Pencemaran mikroplastik di perairan Indonesia tidak lagi sekadar persoalan estetika permukaan pantai, melainkan ancaman ekologis yang telah menjangkau palung laut dalam. Kajian oseanografi terbaru mengungkap bahwa partikel plastik berukuran kurang dari lima milimeter terdeteksi hingga kedalaman 2.450 meter di jalur utama Arus Lintas Indonesia (Arlindo).<br><b>[2]</b> Pemodelan hidrodinamika aliran sungai menunjukkan bahwa sekitar 92 persen sampah plastik yang hanyut melalui daerah aliran sungai di Indonesia tidak terbawa jauh ke samudra lepas, melainkan terperangkap oleh arus pesisir dan terdampar kembali di garis pantai Nusantara.<br><b>[3]</b> Karena ukurannya menyerupai plankton, mikroplastik kerap tertelan oleh organisme <i>filter feeder</i> seperti kerang dan ikan pelagis kecil, lalu mengalami biomagnifikasi pada predator tingkat atas termasuk ikan konsumsi manusia.<br><b>[4]</b> Permukaan mikroplastik bersifat hidrofobik sehingga menyerap polutan organik persisten dan logam berat, sementara senyawa aditif seperti ftalat dan bisfenol-A berpotensi mengganggu sistem endokrin. Oleh karena itu, upaya pembersihan sampah di pesisir semata tidak akan memutus krisis ini tanpa pengendalian ketat kebocoran limbah plastik langsung dari hulu di daratan.",
         question: "Mekanisme utama yang menyebabkan senyawa aditif plastik seperti ftalat dan bisfenol-A dapat mengganggu sistem endokrin manusia adalah ....",
         options: [
           "pelarutan langsung polimer ke dalam jaringan air minum perkotaan",
@@ -36,7 +36,7 @@
       {
         id: "LBI-W1-03",
         topic: "Teks Saintek: Hubungan Antarparagraf",
-        stimulus: "Merujuk pada hubungan antara paragraf [2] dan paragraf [1] pada bacaan pencemaran mikroplastik.",
+        stimulus: "<b>[1]</b> Pencemaran mikroplastik di perairan Indonesia tidak lagi sekadar persoalan estetika permukaan pantai, melainkan ancaman ekologis yang telah menjangkau palung laut dalam. Kajian oseanografi terbaru mengungkap bahwa partikel plastik berukuran kurang dari lima milimeter terdeteksi hingga kedalaman 2.450 meter di jalur utama Arus Lintas Indonesia (Arlindo).<br><b>[2]</b> Pemodelan hidrodinamika aliran sungai menunjukkan bahwa sekitar 92 persen sampah plastik yang hanyut melalui daerah aliran sungai di Indonesia tidak terbawa jauh ke samudra lepas, melainkan terperangkap oleh arus pesisir dan terdampar kembali di garis pantai Nusantara.<br><b>[3]</b> Karena ukurannya menyerupai plankton, mikroplastik kerap tertelan oleh organisme <i>filter feeder</i> seperti kerang dan ikan pelagis kecil, lalu mengalami biomagnifikasi pada predator tingkat atas termasuk ikan konsumsi manusia.<br><b>[4]</b> Permukaan mikroplastik bersifat hidrofobik sehingga menyerap polutan organik persisten dan logam berat, sementara senyawa aditif seperti ftalat dan bisfenol-A berpotensi mengganggu sistem endokrin. Oleh karena itu, upaya pembersihan sampah di pesisir semata tidak akan memutus krisis ini tanpa pengendalian ketat kebocoran limbah plastik langsung dari hulu di daratan.",
         question: "Apa hubungan fungsional antara paragraf [2] dan paragraf [1] dalam bacaan tersebut?",
         options: [
           "Paragraf [2] menyanggah temuan oseanografi pada paragraf [1].",
@@ -66,7 +66,7 @@
       {
         id: "LBI-W1-05",
         topic: "Teks Saintek: Ekstrapolasi Dampak",
-        stimulus: "Merujuk pada bacaan pencemaran mikroplastik di perairan Indonesia.",
+        stimulus: "<b>[1]</b> Pencemaran mikroplastik di perairan Indonesia tidak lagi sekadar persoalan estetika permukaan pantai, melainkan ancaman ekologis yang telah menjangkau palung laut dalam. Kajian oseanografi terbaru mengungkap bahwa partikel plastik berukuran kurang dari lima milimeter terdeteksi hingga kedalaman 2.450 meter di jalur utama Arus Lintas Indonesia (Arlindo).<br><b>[2]</b> Pemodelan hidrodinamika aliran sungai menunjukkan bahwa sekitar 92 persen sampah plastik yang hanyut melalui daerah aliran sungai di Indonesia tidak terbawa jauh ke samudra lepas, melainkan terperangkap oleh arus pesisir dan terdampar kembali di garis pantai Nusantara.<br><b>[3]</b> Karena ukurannya menyerupai plankton, mikroplastik kerap tertelan oleh organisme <i>filter feeder</i> seperti kerang dan ikan pelagis kecil, lalu mengalami biomagnifikasi pada predator tingkat atas termasuk ikan konsumsi manusia.<br><b>[4]</b> Permukaan mikroplastik bersifat hidrofobik sehingga menyerap polutan organik persisten dan logam berat, sementara senyawa aditif seperti ftalat dan bisfenol-A berpotensi mengganggu sistem endokrin. Oleh karena itu, upaya pembersihan sampah di pesisir semata tidak akan memutus krisis ini tanpa pengendalian ketat kebocoran limbah plastik langsung dari hulu di daratan.",
         question: "Apabila laju kebocoran limbah plastik dari koridor sungai terus dibiarkan tanpa intervensi kebijakan dalam dua dekade mendatang, dampak jangka panjang yang paling logis terjadi adalah ....",
         options: [
           "berhentinya sirkulasi vertikal Arus Lintas Indonesia secara total",
@@ -96,7 +96,7 @@
       {
         id: "LBI-W1-07",
         topic: "Teks Teknologi: Rasionalitas Adopsi",
-        stimulus: "Merujuk pada perbandingan baterai LFP dan NMC pada teks sebelumnya.",
+        stimulus: "Persaingan baterai kendaraan listrik didominasi oleh LFP (<i>Lithium Iron Phosphate</i>) dan NMC (<i>Nickel Manganese Cobalt</i>). Baterai NMC memiliki katode berlapis dengan kepadatan energi spesifik 150–250 Wh/kg sehingga jarak tempuhnya jauh, tetapi umur siklusnya 1.000–2.000 siklus dan ambang stabilitas termalnya moderat (±210°C). Sebaliknya, LFP memiliki struktur olivin dengan ikatan kovalen fosfat-oksigen yang kuat sehingga stabilitas termalnya tinggi (>270°C), umur siklus 3.000–5.000 siklus, dan biaya lebih murah (US$81/kWh dibanding US$128/kWh pada NMC), meski kepadatan energinya 90–160 Wh/kg.",
         question: "Mengapa baterai LFP dinilai lebih rasional untuk armada transportasi publik perkotaan meskipun kepadatan energinya lebih rendah?",
         options: [
           "Rute perkotaan tidak membutuhkan jarak tempuh sangat jauh sekali isi, sementara frekuensi pengisiannya tinggi sehingga butuh umur siklus panjang dan biaya rendah.",
@@ -141,7 +141,7 @@
       {
         id: "LBI-W1-10",
         topic: "Teks Teknologi: Inferensi Kuantitatif",
-        stimulus: "Merujuk pada data umur siklus baterai LFP (3.000–5.000 siklus) dan NMC (1.000–2.000 siklus).",
+        stimulus: "Baterai kendaraan listrik tersedia antara lain dalam jenis NMC (<i>Nickel Manganese Cobalt</i>) dengan umur siklus 1.000–2.000 pengisian dan LFP (<i>Lithium Iron Phosphate</i>) dengan umur siklus 3.000–5.000 pengisian. Satu siklus merupakan satu kali pengisian penuh. Umur siklus dapat digunakan untuk memperkirakan masa pakai apabila frekuensi pengisian harian diketahui.",
         question: "Jika sebuah bus listrik beroperasi dan diisi dayanya sebanyak 1 kali setiap hari (365 hari/tahun), simpulan yang paling tepat adalah ....",
         options: [
           "baterai LFP berpotensi bertahan lebih dari 8 tahun sebelum mencapai batas bawah umur siklusnya",
@@ -171,7 +171,7 @@
       {
         id: "LBI-W1-12",
         topic: "Teks Soshum: Inti Argumen Penulis",
-        stimulus: "Merujuk pada bacaan fenomena <i>urban sprawl</i> dan pemiskinan struktural komuter.",
+        stimulus: "<b>[1]</b> Fenomena <i>urban sprawl</i> terjadi akibat lonjakan harga lahan pusat kota yang memaksa masyarakat berpenghasilan menengah ke bawah mencari hunian di pinggiran kabupaten penyangga tanpa dukungan jaringan transportasi massal.<br><b>[2]</b> Survei biaya hidup memperlihatkan pekerja komuter di koridor penyangga Jabodetabek menghabiskan 25 hingga 30 persen pendapatan bulanan hanya untuk biaya transportasi harian, melampaui batas ideal Bank Dunia sebesar 10 persen.<br><b>[3]</b> Ketergantungan pada kendaraan pribadi akibat minimnya angkutan pengumpan (<i>feeder</i>) memicu kemacetan kronis serta menyusutkan lahan pertanian produktif.<br><b>[4]</b> Oleh sebab itu, paradigma pembangunan harus digeser ke kawasan berorientasi transit (TOD) vertikal di dekat simpul transportasi publik agar tidak melanggengkan pemiskinan struktural komuter.",
         question: "Inti argumen yang hendak disampaikan penulis melalui keseluruhan bacaan tersebut adalah ....",
         options: [
           "kenaikan harga lahan pusat kota merupakan hukum alam yang tidak dapat diintervensi",
@@ -186,7 +186,7 @@
       {
         id: "LBI-W1-13",
         topic: "Teks Soshum: Sikap Penulis",
-        stimulus: "Merujuk pada bacaan mengenai kebijakan penyediaan perumahan rakyat di kawasan pinggiran.",
+        stimulus: "<b>[1]</b> Fenomena <i>urban sprawl</i> terjadi akibat lonjakan harga lahan pusat kota yang memaksa masyarakat berpenghasilan menengah ke bawah mencari hunian di pinggiran kabupaten penyangga tanpa dukungan jaringan transportasi massal.<br><b>[2]</b> Survei biaya hidup memperlihatkan pekerja komuter di koridor penyangga Jabodetabek menghabiskan 25 hingga 30 persen pendapatan bulanan hanya untuk biaya transportasi harian, melampaui batas ideal Bank Dunia sebesar 10 persen.<br><b>[3]</b> Ketergantungan pada kendaraan pribadi akibat minimnya angkutan pengumpan (<i>feeder</i>) memicu kemacetan kronis serta menyusutkan lahan pertanian produktif.<br><b>[4]</b> Oleh sebab itu, paradigma pembangunan harus digeser ke kawasan berorientasi transit (TOD) vertikal di dekat simpul transportasi publik agar tidak melanggengkan pemiskinan struktural komuter.",
         question: "Bagaimana sikap atau keberpihakan penulis terhadap kebijakan penyediaan perumahan rakyat yang berjalan selama ini?",
         options: [
           "Netral dan sekadar memaparkan statistik harga properti tanpa evaluasi.",
@@ -201,7 +201,7 @@
       {
         id: "LBI-W1-14",
         topic: "Teks Soshum: Memperlemah Argumen",
-        stimulus: "Merujuk pada argumen penulis pada paragraf [2] dan [3] mengenai tingginya biaya dan waktu tempuh perjalanan ulang-alik komuter dari pinggiran ke pusat kota.",
+        stimulus: "<b>[1]</b> Fenomena <i>urban sprawl</i> terjadi akibat lonjakan harga lahan pusat kota yang memaksa masyarakat berpenghasilan menengah ke bawah mencari hunian di pinggiran kabupaten penyangga tanpa dukungan jaringan transportasi massal.<br><b>[2]</b> Survei biaya hidup memperlihatkan pekerja komuter di koridor penyangga Jabodetabek menghabiskan 25 hingga 30 persen pendapatan bulanan hanya untuk biaya transportasi harian, melampaui batas ideal Bank Dunia sebesar 10 persen.<br><b>[3]</b> Ketergantungan pada kendaraan pribadi akibat minimnya angkutan pengumpan (<i>feeder</i>) memicu kemacetan kronis serta menyusutkan lahan pertanian produktif.<br><b>[4]</b> Oleh sebab itu, paradigma pembangunan harus digeser ke kawasan berorientasi transit (TOD) vertikal di dekat simpul transportasi publik agar tidak melanggengkan pemiskinan struktural komuter.",
         question: "Manakah pernyataan yang apabila terbukti benar akan paling MEMPERLEMAH argumen penulis?",
         options: [
           "Sebagian besar perumahan bersubsidi dibangun berjarak lebih dari 15 km dari stasiun kereta komuter.",
@@ -246,7 +246,7 @@
       {
         id: "LBI-W1-17",
         topic: "Teks Sastra: Nilai Kehidupan & Relevansi",
-        stimulus: "Merujuk pada dilema batin tokoh Arum yang akhirnya harus mempertimbangkan bekerja di pabrik demi tagihan obat ibunya setelah menyelesaikan songket terakhirnya.",
+        stimulus: "Di beranda rumah panggung yang kayunya mulai lapuk dimakan garam angin laut, Arum masih menekuni pembidangan tenun tua warisan ibunya. Sejak awal tahun, sebagian besar penenun muda di pesisir itu beralih menjadi buruh pabrik cetak motif karena upahnya dibayar mingguan tanpa harus menunggu berbulan-bulan. Adiknya, Raka, membujuk Arum menjual alat tenun itu demi biaya sekolah anak-anak dan tagihan obat ibunya. Bagi Arum, benang lungsi melambangkan martabat keluarga yang diwariskan, sementara benang pakan mengingatkannya bahwa pilihan hidup harus dirajut sendiri. Setelah menyelesaikan songket terakhirnya, ia mempertimbangkan bekerja di pabrik demi memenuhi kebutuhan keluarga.",
         question: "Nilai kehidupan dalam kutipan cerpen tersebut yang paling relevan dengan realitas sosial-ekonomi pengrajin tradisional masa kini adalah ....",
         options: [
           "pelestarian warisan budaya takbenda sering kali berada dalam posisi rentan ketika berhadapan dengan industrialisasi cepat dan desakan kebutuhan ekonomi dasar pelaku seninya",
@@ -306,7 +306,7 @@
       {
         id: "LBI-W1-21",
         topic: "Teks Saintek: Tujuan Penulisan",
-        stimulus: "Merujuk pada bacaan pengembangan padi <i>biofortifikasi</i> di atas.",
+        stimulus: "Pengembangan varietas padi <i>biofortifikasi</i> kaya zat besi dan seng dirancang untuk menekan prevalensi anemia dan tengkes (<i>stunting</i>) di wilayah pedesaan. Kendati uji multilokasi menunjukkan produktivitas gabah setara varietas unggul biasa, adopsi di tingkat petani masih terkendala persepsi konsumen terhadap warna bulir beras yang sedikit kekuningan serta belum adanya insentif harga jual di tingkat penggilingan.",
         question: "Tujuan utama penulis menyajikan bacaan tersebut adalah ....",
         options: [
           "mempromosikan merek benih padi unggul milik perusahaan swasta",
@@ -336,7 +336,7 @@
       {
         id: "LBI-W1-23",
         topic: "Teks Soshum: Solusi Mitigasi Ruang Gema",
-        stimulus: "Merujuk pada fenomena <i>echo chamber</i> akibat algoritma media sosial.",
+        stimulus: "Algoritma kurasi konten pada platform media sosial modern bekerja dengan memaksimalkan waktu layar pengguna melalui penyajian informasi yang selaras dengan riwayat klik dan preferensi sebelumnya. Dalam jangka panjang, mekanisme ini menciptakan fenomena <i>ruang gema</i> (<i>echo chamber</i>), yakni kondisi ketika individu hanya terpapar pandangan homogen yang terus mengafirmasi keyakinan awalnya, sehingga menurunkan toleransi terhadap perbedaan perspektif di ruang publik.",
         question: "Langkah strategis tingkat individu yang paling relevan untuk memutus efek <i>ruang gema</i> tersebut adalah ....",
         options: [
           "menghapus seluruh aplikasi berita dan hanya mengandalkan grup percakapan keluarga",
@@ -366,7 +366,7 @@
       {
         id: "LBI-W1-25",
         topic: "Teks Personal: Makna Ungkapan Metaforis",
-        stimulus: "Merujuk pada frasa <i>'kompas korektif'</i> dalam esai reflektif di atas.",
+        stimulus: "Dalam budaya yang terobsesi pada kecepatan dan hasil instan, kegagalan kerap dipersepsikan sebagai aib yang harus disembunyikan rapat-rapat. Padahal, dalam sejarah penemuan ilmiah maupun pematangan karakter manusia, kekeliruan justru berfungsi sebagai kompas korektif. Seseorang yang tidak pernah mencicipi pahitnya revisi gagasan sering kali rapuh ketika berhadapan dengan realitas yang tak terduga.",
         question: "Makna ungkapan <i>kompas korektif</i> dalam konteks teks tersebut adalah ....",
         options: [
           "alat navigasi magnetik yang digunakan dalam ekspedisi lapangan",

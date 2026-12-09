@@ -21,7 +21,7 @@
       {
         id: "LBE-W1-02",
         topic: "Specific Information (Access & Retrieve)",
-        stimulus: "Merujuk pada bacaan <i>Urban Heat Islands</i> pada soal sebelumnya.",
+        stimulus: "Urban heat islands occur when cities replace natural land cover with dense concentrations of pavement, buildings, and other surfaces that absorb and retain heat. This effect increases energy costs for air conditioning, elevates air pollution levels, and exacerbates heat-related illnesses. Implementing green roofs, expanding urban tree canopies, and utilizing reflective paving materials have proven effective in mitigating these elevated urban temperatures.",
         question: "According to the passage, which of the following is NOT mentioned as a consequence of urban heat islands?",
         options: [
           "Higher energy expenses for cooling systems",
@@ -66,7 +66,7 @@
       {
         id: "LBE-W1-05",
         topic: "Logical Inference",
-        stimulus: "Merujuk pada bacaan mengenai penggunaan <i>artificial intelligence</i> dalam riset akademik.",
+        stimulus: "While artificial intelligence tools offer unprecedented speed in synthesizing vast datasets, relying on them uncritically in academic research risks perpetuating algorithmic biases and fabricated citations. Scholars must therefore treat AI as an auxiliary instrument rather than a substitute for rigorous human verification.",
         question: "It can be inferred from the passage that researchers who rely solely on AI-generated outputs without verification are likely to ....",
         options: [
           "publish groundbreaking discoveries twice as fast as their peers",
@@ -96,7 +96,7 @@
       {
         id: "LBE-W1-07",
         topic: "Purpose of the Passage",
-        stimulus: "Merujuk pada bacaan <i>Deep-sea hydrothermal vents</i> di atas.",
+        stimulus: "Deep-sea hydrothermal vents support thriving ecosystems without sunlight. Instead of photosynthesis, specialized bacteria use chemosynthesis to convert toxic hydrogen sulfide into organic matter, providing sustenance for giant tube worms and blind crabs. These organisms have adapted to extreme pressures and temperatures exceeding 300 degrees Celsius.",
         question: "What is the primary purpose of this passage?",
         options: [
           "To argue against deep-sea mining near hydrothermal vents",
@@ -156,7 +156,7 @@
       {
         id: "LBE-W1-11",
         topic: "Author's Recommendation / Implication",
-        stimulus: "Merujuk pada bacaan mengenai <i>Circadian rhythms</i> dan cahaya biru layar elektronik.",
+        stimulus: "Circadian rhythms are internal biological clocks that regulate sleep-wake cycles, hormone release, and body temperature over a roughly 24-hour period. Exposure to short-wavelength blue light from electronic screens late at night suppresses the secretion of melatonin, a hormone essential for initiating sleep, thereby delaying sleep onset and degrading sleep quality.",
         question: "What practical recommendation would the author most likely endorse?",
         options: [
           "Increasing screen brightness during late-night reading sessions",

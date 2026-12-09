@@ -7,10 +7,13 @@ const {
   buildChallengeUrl,
   calculateIRTScore,
   createChallengeUrl,
+  estimateIRTAbility,
   evaluateChallengeDuel,
   getDifficultyWeight,
+  getIRTParameters,
   parseChallengeParams,
   parseChallengeUrl,
+  probability3PL,
   selectChallengeQuestions
 } = require("../js/scoring.js");
 
@@ -18,17 +21,71 @@ function answer(difficulty, status) {
   return { questionObj: { difficulty }, status };
 }
 
-test("IRT practice score applies difficulty weights to correct answers", () => {
-  assert.equal(calculateIRTScore([answer("easy", "correct"), answer("hard", "wrong")]), 467);
-  assert.equal(calculateIRTScore([answer("easy", "wrong"), answer("hard", "correct")]), 733);
-  assert.equal(calculateIRTScore([answer("easy", "correct"), answer("medium", "correct"), answer("hard", "wrong")]), 644);
+test("3PL item parameters follow difficulty and question type", () => {
+  assert.deepEqual(getIRTParameters({ difficulty: "easy", type: "pg", options: ["a", "b", "c", "d", "e"] }), {
+    a: 0.85, b: -1.2, c: 0.2
+  });
+  assert.deepEqual(getIRTParameters({ difficulty: "medium", type: "pg", options: ["a", "b", "c", "d", "e"] }), {
+    a: 1.15, b: 0, c: 0.2
+  });
+  assert.deepEqual(getIRTParameters({ difficulty: "hard", type: "pg", options: ["a", "b", "c", "d", "e"] }), {
+    a: 1.45, b: 1.35, c: 0.2
+  });
+  assert.deepEqual(getIRTParameters({ difficulty: "hard", type: "short_answer" }), {
+    a: 1.45, b: 1.35, c: 0
+  });
+  assert.deepEqual(getIRTParameters({ difficulty: "medium", type: "complex_table" }), {
+    a: 1.15, b: 0, c: 0
+  });
 });
 
-test("IRT practice score stays within its minimum and maximum bounds", () => {
-  assert.equal(calculateIRTScore([]), 200);
-  assert.equal(calculateIRTScore([answer("easy", "wrong"), answer("hard", "empty")]), 200);
-  assert.equal(calculateIRTScore([answer("easy", "correct"), answer("hard", "correct")]), 1000);
+test("3PL probability increases with ability and respects the guessing floor", () => {
+  const parameters = getIRTParameters({ difficulty: "hard", type: "pg", options: ["a", "b", "c", "d", "e"] });
+  assert.ok(probability3PL(1, parameters) > probability3PL(0, parameters));
+  assert.ok(probability3PL(-1000, parameters) >= 0.2);
+  assert.ok(probability3PL(1000, parameters) <= 1);
+});
+
+test("EAP ability estimation rewards a correct hard item over a correct easy item", () => {
+  const hard = estimateIRTAbility([answer("hard", "correct")]);
+  const easy = estimateIRTAbility([answer("easy", "correct")]);
+  assert.ok(hard.theta > easy.theta);
+  assert.ok(hard.score > easy.score);
+  assert.equal(calculateIRTScore([answer("hard", "correct")]), hard.score);
+});
+
+test("EAP estimation converges for zero and full scores and remains on the reporting scale", () => {
+  const responses = (correct) => Array.from({ length: 20 }, (_, index) => ({
+    questionObj: { difficulty: ["easy", "medium", "hard"][index % 3], type: "pg", options: ["a", "b", "c", "d", "e"] },
+    status: index < correct ? "correct" : "wrong"
+  }));
+  const zero = estimateIRTAbility(responses(0));
+  const full = estimateIRTAbility(responses(20));
+  assert.ok(Number.isFinite(zero.theta));
+  assert.ok(Number.isFinite(full.theta));
+  assert.ok(zero.theta >= -3.5 && zero.theta <= 3.5);
+  assert.ok(full.theta >= -3.5 && full.theta <= 3.5);
+  assert.ok(zero.score >= 200 && zero.score <= 1000);
+  assert.ok(full.score >= 200 && full.score <= 1000);
+  assert.ok(full.theta > zero.theta);
+  assert.equal(estimateIRTAbility([]).score, 550);
   assert.throws(() => calculateIRTScore(null), /array/);
+});
+
+test("3PL EAP remains finite for long all-correct and all-wrong sessions", () => {
+  const session = (status) => Array.from({ length: 660 }, (_, index) => ({
+    questionObj: {
+      difficulty: ["easy", "medium", "hard"][index % 3],
+      type: index % 20 === 0 ? "short_answer" : "pg",
+      options: ["a", "b", "c", "d", "e"]
+    },
+    status
+  }));
+  for (const result of [estimateIRTAbility(session("correct")), estimateIRTAbility(session("wrong"))]) {
+    assert.ok(Number.isFinite(result.theta));
+    assert.ok(Number.isFinite(result.score));
+    assert.ok(result.theta >= -3.5 && result.theta <= 3.5);
+  }
 });
 
 test("difficulty weight defaults to medium for unspecified question difficulty", () => {

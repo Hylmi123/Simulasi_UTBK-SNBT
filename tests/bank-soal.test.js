@@ -34,6 +34,21 @@ function assertQuestionBank(bank) {
         assert.ok(question.question, `${subtestCode} ${weekKey} prompt`);
         assert.ok(question.explanation, `${subtestCode} ${weekKey} explanation`);
         assert.ok(["easy", "medium", "hard"].includes(question.difficulty));
+        const plainStimulus = question.stimulus
+          .replace(/<[^>]*>/g, " ")
+          .replace(/&nbsp;/gi, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        assert.doesNotMatch(
+          plainStimulus,
+          /^merujuk pada\b.{0,220}\b(?:teks|bacaan|paragraf|soal) sebelumnya\b/i,
+          `${subtestCode} ${weekKey} question ${question.no} must contain its referenced stimulus`
+        );
+        assert.doesNotMatch(
+          plainStimulus,
+          /^berdasarkan (?:bacaan|teks) (?:pada|di) (?:soal|nomor) sebelumnya\b/i,
+          `${subtestCode} ${weekKey} question ${question.no} must contain its referenced stimulus`
+        );
 
         if (question.type === "pg") {
           assert.equal(question.options.length, 5, `${subtestCode} ${weekKey} options`);

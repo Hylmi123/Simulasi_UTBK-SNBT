@@ -1,4 +1,4 @@
-/** Difficulty-weighted practice scoring and shareable challenge URL helpers. */
+/** 3PL ability scoring and shareable challenge URL helpers. */
 (() => {
   const target = typeof window !== "undefined" ? window : globalThis;
   const VALID_SUBTESTS = new Set(["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"]);
@@ -10,23 +10,81 @@
   const SCORE_MIN = 200;
   const SCORE_MAX = 1000;
   const MAX_SEED = 0xffffffff;
+  const IRT_GRID_MIN = -3.5;
+  const IRT_GRID_MAX = 3.5;
+  const IRT_GRID_STEP = 0.05;
 
   function getDifficultyWeight(question) {
     return { easy: 1, medium: 1.5, hard: 2 }[question?.difficulty] || 1.5;
   }
 
   function calculateIRTScore(items) {
+    return estimateIRTAbility(items).score;
+  }
+
+  function getIRTParameters(question) {
+    const difficulty = question?.difficulty;
+    const parameters = {
+      easy: { a: 0.85, b: -1.2 },
+      medium: { a: 1.15, b: 0 },
+      hard: { a: 1.45, b: 1.35 }
+    }[difficulty] || { a: 1.15, b: 0 };
+    const type = question?.type || "pg";
+    const c = type === "pg" && (question?.options?.length === 5 || !question?.options)
+      ? 0.2
+      : 0;
+    return { ...parameters, c };
+  }
+
+  function probability3PL(theta, parameters) {
+    const exponent = Math.max(-700, Math.min(700, -1.7 * parameters.a * (theta - parameters.b)));
+    return parameters.c + ((1 - parameters.c) / (1 + Math.exp(exponent)));
+  }
+
+  function estimateIRTAbility(items) {
     if (!Array.isArray(items)) {
       throw new TypeError("Daftar jawaban harus berupa array.");
     }
+    if (items.length === 0) {
+      return { theta: 0, score: 550, category: "Belum cukup data" };
+    }
 
-    const totalWeight = items.reduce((sum, item) => sum + getDifficultyWeight(item.questionObj), 0);
-    if (totalWeight === 0) return SCORE_MIN;
-    const earnedWeight = items.reduce(
-      (sum, item) => sum + (item.status === "correct" ? getDifficultyWeight(item.questionObj) : 0),
-      0
-    );
-    return Math.max(SCORE_MIN, Math.min(SCORE_MAX, Math.round(SCORE_MIN + (earnedWeight / totalWeight) * 800)));
+    const responses = items.map((item) => ({
+      correct: item.status === "correct",
+      parameters: getIRTParameters(item.questionObj || item)
+    }));
+    const posterior = [];
+    let maximumLogPosterior = Number.NEGATIVE_INFINITY;
+    for (let theta = IRT_GRID_MIN; theta <= IRT_GRID_MAX + Number.EPSILON; theta += IRT_GRID_STEP) {
+      let logPosterior = -0.5 * theta * theta;
+      for (const response of responses) {
+        const probability = Math.min(1 - Number.EPSILON, Math.max(Number.EPSILON, probability3PL(theta, response.parameters)));
+        logPosterior += Math.log(response.correct ? probability : 1 - probability);
+      }
+      posterior.push({ theta, logPosterior });
+      maximumLogPosterior = Math.max(maximumLogPosterior, logPosterior);
+    }
+
+    let weightedTheta = 0;
+    let totalWeight = 0;
+    for (const point of posterior) {
+      const posteriorWeight = Math.exp(point.logPosterior - maximumLogPosterior);
+      weightedTheta += point.theta * posteriorWeight;
+      totalWeight += posteriorWeight;
+    }
+
+    const theta = totalWeight > 0 ? weightedTheta / totalWeight : 0;
+    const score = Math.max(SCORE_MIN, Math.min(SCORE_MAX, Math.round(550 + 115 * theta)));
+    return { theta, score, category: getAbilityCategory(theta) };
+  }
+
+  function getAbilityCategory(theta) {
+    if (!Number.isFinite(theta)) throw new TypeError("Estimasi kemampuan harus berupa angka.");
+    if (theta >= 1.5) return "Kemampuan sangat tinggi";
+    if (theta >= 0.5) return "Kemampuan tinggi";
+    if (theta >= -0.5) return "Kemampuan menengah";
+    if (theta >= -1.5) return "Perlu penguatan";
+    return "Perlu penguatan intensif";
   }
 
   function parseChallengeUrl(input) {
@@ -234,10 +292,14 @@
     buildChallengeUrl,
     calculateIRTScore,
     createChallengeUrl,
+    estimateIRTAbility,
     evaluateChallengeDuel,
+    getAbilityCategory,
     getDifficultyWeight,
+    getIRTParameters,
     parseChallengeParams,
     parseChallengeUrl,
+    probability3PL,
     selectChallengeQuestions
   };
   target.UTBKScoring = scoring;
