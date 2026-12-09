@@ -1,5 +1,6 @@
 /** Bank soal UTBK-SNBT Minggu 1. */
-window.bankSoal = {
+const week1Target = typeof window !== "undefined" ? window : globalThis;
+week1Target.bankSoal = {
   PU: {
     minggu1: [
       {
@@ -2519,7 +2520,7 @@ window.bankSoal = {
   }
 };
 
-Object.values(window.bankSoal).forEach((subtest) => {
+Object.values(week1Target.bankSoal).forEach((subtest) => {
   subtest.minggu1 = subtest.minggu1.map((question, index) => ({
     ...question,
     no: index + 1,
@@ -2528,3 +2529,7 @@ Object.values(window.bankSoal).forEach((subtest) => {
     category: question.category || question.topic
   }));
 });
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = week1Target.bankSoal;
+}

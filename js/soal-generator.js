@@ -1,10 +1,19 @@
 /** Shared builders for the weekly HOTS question banks. */
 (() => {
+  const target = typeof window !== "undefined" ? window : globalThis;
   const CODES = ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"];
 
   function makeQuestion(code, week, no, category, stimulus, question, options, answer, explanation) {
-    if (options.length !== 5 || new Set(options).size !== 5 || !Number.isInteger(answer) || answer < 0 || answer > 4) {
+    if (
+      !Array.isArray(options) ||
+      options.length !== 5 ||
+      options.some((option) => typeof option !== "string" || option.trim() === "") ||
+      new Set(options).size !== 5
+    ) {
       throw new Error(`Format pilihan tidak valid untuk ${code}-W${week}-${no}.`);
+    }
+    if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) {
+      throw new Error(`Indeks jawaban tidak valid untuk ${code}-W${week}-${no}.`);
     }
 
     return {
@@ -502,5 +511,9 @@
     return result;
   }
 
-  window.UTBKSoalFactory = { createWeek };
+  const factory = { createWeek, makeQuestion };
+  target.UTBKSoalFactory = factory;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = factory;
+  }
 })();
