@@ -45,3 +45,4 @@ Saat pengguna meminta melanjutkan proyek atau mengerjakan fase tertentu, ikuti u
 ## 3. Cara Bekerja
 - Selalu periksa struktur file yang ada sebelum melakukan perubahan (`read`/`search`).
 - Setelah selesai memperbarui kode, berikan ringkasan singkat mengenai bagian apa saja yang ditambahkan atau diperbaiki serta langkah verifikasinya.
+- **Saran Pesan Commit:** Di setiap akhir jawaban setelah selesai memodifikasi kode atau menambah data/tes, SELALU berikan 1 baris saran pesan commit yang spesifik menggunakan standar Conventional Commits (contoh: `feat(ui): ...`, `fix(ui): ...`, `test(data): ...`, `refactor(js): ...`).
