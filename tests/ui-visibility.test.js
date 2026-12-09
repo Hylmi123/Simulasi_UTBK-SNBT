@@ -45,6 +45,7 @@ test("dark theme defines the requested high-contrast palette and readable contro
   assert.match(style, /body\.dark-mode \.text-slate-700[^}]*color:\s*#cbd5e1\s*!important/s);
   assert.match(style, /body\.dark-mode \[class\*="border-slate-"\][^}]*border-color:\s*#334155\s*!important/s);
   assert.match(style, /body\.dark-mode input,[\s\S]*?background-color:\s*#0f172a\s*!important/);
+  assert.match(style, /body\.dark-mode \.bg-slate-400\s*\{[^}]*background-color:\s*#475569\s*!important;[^}]*color:\s*#ffffff\s*!important/s);
 });
 
 test("bookmark and result-filter counters have no leading space before zero", () => {

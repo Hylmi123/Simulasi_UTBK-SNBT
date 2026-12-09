@@ -11,7 +11,9 @@ const serviceWorkerSource = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 function createServiceWorkerHarness() {
   const handlers = new Map();
   const entries = new Map();
-  const cacheCalls = { addAll: [], fetch: 0 };
+  const cacheCalls = { addAll: [], deleted: [], fetch: 0, navigated: [], claimed: 0 };
+  const cacheNames = [];
+  const windowClients = [];
 
   function cacheKey(request) {
     const url = typeof request === "string" ? new URL(request, origin) : new URL(request.url);
@@ -43,9 +45,10 @@ function createServiceWorkerHarness() {
         return cache;
       },
       async keys() {
-        return [];
+        return cacheNames;
       },
-      async delete() {
+      async delete(name) {
+        cacheCalls.deleted.push(name);
         return true;
       }
     },
@@ -61,7 +64,14 @@ function createServiceWorkerHarness() {
     },
     self: {
       location: { origin },
-      clients: { async claim() {} },
+      clients: {
+        async claim() {
+          cacheCalls.claimed += 1;
+        },
+        async matchAll() {
+          return windowClients;
+        }
+      },
       addEventListener(type, handler) {
         handlers.set(type, handler);
       },
@@ -70,7 +80,7 @@ function createServiceWorkerHarness() {
   };
 
   vm.runInNewContext(serviceWorkerSource, sandbox, { filename: "sw.js" });
-  return { cacheCalls, entries, handlers };
+  return { cacheCalls, cacheNames, entries, handlers, windowClients };
 }
 
 async function installServiceWorker(harness) {
@@ -112,6 +122,7 @@ test("service worker precaches all app-shell assets and every browser JavaScript
   await installServiceWorker(harness);
 
   assert.ok(harness.cacheCalls.addAll.includes("./index.html"));
+  assert.match(serviceWorkerSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v4`;/);
   assert.ok(harness.cacheCalls.addAll.includes("./manifest.json"));
   assert.ok(harness.cacheCalls.addAll.includes("./js/scoring.js"));
   for (const asset of harness.cacheCalls.addAll) {
@@ -155,4 +166,27 @@ test("service worker serves cached static assets and offline navigation cache-fi
   });
   assert.equal((await navigationResponse).value, "cached:./index.html");
   assert.equal(harness.cacheCalls.fetch, 0);
+});
+
+test("service worker invalidates old caches and reloads open pages after an app update", async () => {
+  const harness = createServiceWorkerHarness();
+  harness.cacheNames.push("utbk-snbt-pwa-v3", "unrelated-cache");
+  harness.windowClients.push({
+    url: `${origin}/?challenge=1`,
+    async navigate(url) {
+      harness.cacheCalls.navigated.push(url);
+    }
+  });
+
+  let activation;
+  harness.handlers.get("activate")({
+    waitUntil(promise) {
+      activation = promise;
+    }
+  });
+  await activation;
+
+  assert.deepEqual(harness.cacheCalls.deleted, ["utbk-snbt-pwa-v3"]);
+  assert.equal(harness.cacheCalls.claimed, 1);
+  assert.deepEqual(harness.cacheCalls.navigated, [`${origin}/?challenge=1`]);
 });

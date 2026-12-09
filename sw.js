@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -49,10 +49,24 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const cacheNames = await caches.keys();
+    const hasOutdatedAppCache = cacheNames.some((name) =>
+      name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME
+    );
     await Promise.all(cacheNames
       .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
       .map((name) => caches.delete(name)));
     await self.clients.claim();
+
+    if (hasOutdatedAppCache) {
+      const windows = await self.clients.matchAll({ type: "window" });
+      await Promise.all(windows.map(async (client) => {
+        try {
+          await client.navigate(client.url);
+        } catch (error) {
+          console.warn("Updated app could not reload an open page:", error);
+        }
+      }));
+    }
   })());
 });
 
