@@ -3,7 +3,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
-const { calculateIRTScore, createChallengeUrl, getDifficultyWeight, parseChallengeUrl } = require("../js/scoring.js");
+const {
+  buildChallengeUrl,
+  calculateIRTScore,
+  createChallengeUrl,
+  evaluateChallengeDuel,
+  getDifficultyWeight,
+  parseChallengeParams,
+  parseChallengeUrl,
+  selectChallengeQuestions
+} = require("../js/scoring.js");
 
 function answer(difficulty, status) {
   return { questionObj: { difficulty }, status };
@@ -89,4 +98,122 @@ test("scoring helpers expose a browser global for the static application", () =>
 
   assert.equal(typeof context.window.UTBKScoring.calculateIRTScore, "function");
   assert.equal(typeof context.window.UTBKScoring.parseChallengeUrl, "function");
+});
+
+test("custom duel URL round-trips every required parameter", () => {
+  const link = buildChallengeUrl("https://example.test/portal/?old=value&week=minggu1#rapor", {
+    challenger: "Ayu & Bima",
+    subtest: "random",
+    count: 10,
+    diff: "hard",
+    mode: "timed",
+    seed: 2481632,
+    targetScore: 820,
+    targetTime: 615
+  });
+  const url = new URL(link);
+
+  assert.equal(url.searchParams.get("challenge"), "1");
+  assert.equal(url.searchParams.get("challenger"), "Ayu & Bima");
+  assert.equal(url.searchParams.get("subtest"), "RANDOM");
+  assert.equal(url.searchParams.get("count"), "10");
+  assert.equal(url.searchParams.get("diff"), "hard");
+  assert.equal(url.searchParams.get("mode"), "timed");
+  assert.equal(url.searchParams.get("seed"), "2481632");
+  assert.equal(url.searchParams.get("targetScore"), "820");
+  assert.equal(url.searchParams.get("targetTime"), "615");
+  assert.equal(url.searchParams.has("week"), false);
+  assert.equal(url.searchParams.has("target"), false);
+  assert.equal(url.searchParams.get("old"), "value");
+  assert.equal(url.hash, "#rapor");
+  assert.deepEqual(parseChallengeParams(link), {
+    challenge: true,
+    challenger: "Ayu & Bima",
+    subtest: "RANDOM",
+    count: 10,
+    diff: "hard",
+    mode: "timed",
+    seed: 2481632,
+    targetScore: 820,
+    targetTime: 615
+  });
+});
+
+test("custom duel URL parser rejects invalid or incomplete challenge parameters", () => {
+  const valid = "https://example.test/?challenge=1&challenger=Ayu&subtest=PU&count=5&diff=easy&mode=relaxed&seed=2&targetScore=550&targetTime=0";
+  assert.equal(parseChallengeParams("https://example.test/?challenge=0&subtest=PU&week=minggu1"), null);
+  for (const [parameter, value] of [
+    ["challenge", "0"],
+    ["subtest", "INVALID"],
+    ["count", "7"],
+    ["diff", "extreme"],
+    ["mode", "pause"],
+    ["seed", "0"],
+    ["seed", "4294967296"],
+    ["targetScore", "1001"],
+    ["targetTime", "-1"],
+    ["challenger", ""]
+  ]) {
+    const url = new URL(valid);
+    url.searchParams.set(parameter, value);
+    assert.equal(parseChallengeParams(url.href), null, `${parameter}=${value}`);
+  }
+  assert.equal(parseChallengeParams("https://example.test/?challenge=1"), null);
+});
+
+test("seeded challenge question selection is repeatable and returns the requested difficulty", () => {
+  const bank = {
+    PU: {
+      minggu1: Array.from({ length: 10 }, (_, index) => ({
+        id: `PU-${index}`,
+        no: index + 1,
+        difficulty: index % 2 ? "hard" : "easy"
+      })),
+      minggu2: [{ id: "PU-W2", no: 1, difficulty: "medium" }]
+    },
+    PPU: {
+      minggu1: Array.from({ length: 10 }, (_, index) => ({
+        id: `PPU-${index}`,
+        no: index + 1,
+        difficulty: index % 2 ? "hard" : "easy"
+      }))
+    }
+  };
+  const config = { subtest: "RANDOM", count: 5, diff: "hard", mode: "timed", seed: 20261209 };
+  const first = selectChallengeQuestions(bank, config);
+  const second = selectChallengeQuestions(bank, config);
+
+  assert.deepEqual(first, second);
+  assert.equal(first.length, 5);
+  assert.ok(first.every((question) => question.difficulty === "hard"));
+  assert.ok(first.every((question) => ["PU", "PPU"].includes(question.challengeSubtestCode)));
+  const differentSeed = selectChallengeQuestions(bank, { ...config, seed: 20261210 });
+  assert.notDeepEqual(first.map((question) => question.id), differentSeed.map((question) => question.id));
+});
+
+test("seeded question selection rejects insufficient matches and invalid options", () => {
+  const bank = { PU: { minggu1: [{ difficulty: "easy" }] } };
+  assert.throws(() => selectChallengeQuestions(bank, {
+    subtest: "PU", count: 5, diff: "easy", mode: "relaxed", seed: 3
+  }), /hanya menyediakan 1 soal/);
+  assert.throws(() => selectChallengeQuestions(bank, {
+    subtest: "PM", count: 5, diff: "all", mode: "timed", seed: 3
+  }), /hanya menyediakan 0 soal/);
+  assert.throws(() => selectChallengeQuestions(bank, {
+    subtest: "PU", count: 6, diff: "all", mode: "timed", seed: 3
+  }), /Jumlah soal/);
+});
+
+test("duel evaluator determines score wins, losses, and draws", () => {
+  const challenger = { score: 800, timeSeconds: 600, mode: "timed" };
+  assert.equal(evaluateChallengeDuel(challenger, { score: 801, timeSeconds: 650, mode: "timed" }), "win");
+  assert.equal(evaluateChallengeDuel(challenger, { score: 799, timeSeconds: 500, mode: "timed" }), "lose");
+  assert.equal(evaluateChallengeDuel(challenger, { score: 800, timeSeconds: 599, mode: "timed" }), "win");
+  assert.equal(evaluateChallengeDuel(challenger, { score: 800, timeSeconds: 601, mode: "timed" }), "lose");
+  assert.equal(evaluateChallengeDuel(challenger, { score: 800, timeSeconds: 600, mode: "timed" }), "draw");
+  assert.equal(evaluateChallengeDuel(
+    { score: 800, timeSeconds: 600, mode: "relaxed" },
+    { score: 800, timeSeconds: 1, mode: "relaxed" }
+  ), "draw");
+  assert.throws(() => evaluateChallengeDuel(challenger, { score: NaN, timeSeconds: 600 }), /angka/);
 });
