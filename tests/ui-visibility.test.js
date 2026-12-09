@@ -14,14 +14,14 @@ function classForId(id) {
 test("hidden utility is the last CSS rule and always overrides display utilities", () => {
   const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1];
   assert.ok(style, "Expected inline stylesheet");
-  assert.match(style, /\.hidden\s*\{\s*display:\s*none\s*!important;\s*\}\s*$/);
+  assert.match(style, /\.hidden\s*,\s*\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}\s*$/);
 });
 
 test("secondary screens, conditional banners, and overlays start hidden", () => {
   for (const id of ["screen-week-select", "screen-materi", "screen-exam", "screen-result"]) {
     assert.ok(classForId(id).split(/\s+/).includes("hidden"), `${id} must be hidden initially`);
   }
-  for (const id of ["resume-session-banner", "challenge-banner", "home-challenge-banner"]) {
+  for (const id of ["active-session-banner", "challenge-banner", "home-challenge-banner"]) {
     assert.ok(classForId(id).split(/\s+/).includes("hidden"), `${id} must be hidden initially`);
   }
   for (const id of [
@@ -35,6 +35,7 @@ test("secondary screens, conditional banners, and overlays start hidden", () => 
   ]) {
     assert.ok(classForId(id).split(/\s+/).includes("hidden"), `${id} must be hidden initially`);
   }
+  assert.ok(classForId("home-menu-panel").split(/\s+/).includes("hidden"), "home-menu-panel must be hidden initially");
 });
 
 test("dark theme defines the requested high-contrast palette and readable controls", () => {

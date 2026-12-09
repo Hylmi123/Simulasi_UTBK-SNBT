@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.1.1`;
 const APP_SHELL = [
   "./",
   "./index.html",
