@@ -20,7 +20,7 @@ Karena aplikasi ini berjalan secara langsung melalui **GitHub Pages** (`https://
 Aplikasi ini merupakan **aplikasi web statis (*client-side only*)** tanpa basis data (*database*) server eksternal:
 - **Tidak Ada Pengumpulan Data ke Server:** Seluruh input nama peserta, riwayat skor ujian, grafik tren mingguan, sesi ujian aktif, dan soal tertandai (*bookmark*) disimpan sepenuhnya di perangkat (*browser*) pengguna sendiri melalui **`localStorage`**, **HTTP Cookie lokal**, dan **`window.name`**.
 - **Kendali Penuh Pengguna:** Pengguna dapat menghapus seluruh riwayat skor dan data sesi kapan saja melalui tombol **Reset Riwayat** di dalam aplikasi atau dengan membersihkan *cache/cookies* pada peramban masing-masing.
-- **Tanpa Dependensi Eksternal Berisiko:** Kode dibangun menggunakan HTML5, CSS3, dan Vanilla JavaScript murni untuk meminimalkan risiko kerentanan rantai pasok (*supply-chain vulnerabilities*).
+- **Aplikasi dan data tetap client-side:** UI, soal, penyimpanan, dan penilaian berjalan di peramban. Tailwind CSS dimuat dari CDN untuk gaya tampilan; service worker menyimpannya saat tersedia agar halaman tetap dapat digunakan offline setelah aset dicache. Tidak ada input nama atau hasil ujian yang dikirim ke CDN tersebut.
 
 ---
 

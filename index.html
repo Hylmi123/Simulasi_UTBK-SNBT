@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Simulasi UTBK-SNBT Lengkap — 7 Subtes Resmi SNPMB</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="Portal simulasi UTBK-SNBT tujuh subtes, tryout marathon, analitik, dan akses offline." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/utbk-192.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/utbk-192.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
     }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       margin: 0;
@@ -21,7 +23,7 @@
       overflow-x: hidden;
     }
     .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
     /* Aturan prioritas tertinggi agar layar & modal tidak pernah menumpuk */
     .hidden {
@@ -192,6 +194,9 @@
         <div class="flex items-center gap-2 sm:gap-3">
           <button type="button" id="theme-toggle-home" onclick="toggleDarkMode()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer" aria-pressed="false">
             🌙 Mode Gelap
+          </button>
+          <button type="button" id="install-app-button" onclick="installPortalApp()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+            Install Aplikasi
           </button>
           <label class="sr-only" for="reading-font-home">Ukuran bacaan</label>
           <select id="reading-font-home" onchange="setReadingFontSize(this.value)" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200">
@@ -399,6 +404,20 @@
           Mulai Marathon
         </button>
       </section>
+      <section id="challenge-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-amber-950">🤝 Paket Tantangan Teman</h3>
+          <p id="challenge-description" class="text-xs sm:text-sm text-amber-900 mt-1">Anda menerima tautan paket tryout.</p>
+        </div>
+        <button type="button" id="challenge-start-button" onclick="startChallengePackage()" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 cursor-pointer">
+          Mulai Paket Tantangan
+        </button>
+      </section>
+      <div class="flex justify-end">
+        <button type="button" onclick="copyChallengeLink()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer">
+          🔗 Tantang Teman dengan Paket Ini
+        </button>
+      </div>
     </main>
   </div>
 
@@ -604,8 +623,8 @@
 
           <div class="flex items-center gap-4 bg-gradient-to-br from-indigo-600 to-blue-700 text-white px-6 py-4 rounded-2xl shadow-md">
             <div>
-              <div class="text-xs uppercase tracking-wider font-semibold text-indigo-100">Skor IRT Estimasi</div>
-              <div id="result-irt-score" class="text-3xl sm:text-4xl font-extrabold font-mono-code mt-0.5">0</div>
+              <div class="text-xs uppercase tracking-wider font-semibold text-indigo-100">Skor Berbobot (200–1000)</div>
+              <div id="result-weighted-score" class="text-3xl sm:text-4xl font-extrabold font-mono-code mt-0.5">0</div>
             </div>
             <div class="h-10 w-px bg-white/25"></div>
             <div>
@@ -1098,8 +1117,97 @@
     let lastResultData = null;
     let currentResultFilter = "all";
     let uiPreferences = loadUIPreferences();
+    let challengeContext = null;
+    let deferredInstallPrompt = null;
     const MARATHON_CODES = ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"];
     const MARATHON_DURATIONS = [1800, 900, 1500, 1200, 2550, 1200, 2550];
+
+    function installPortalServiceWorker() {
+      if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.info("Offline application worker registered."))
+        .catch((error) => {
+          console.error("Service worker registration failed:", error);
+          showToast("Pendaftaran mode offline gagal. Muat ulang halaman saat koneksi tersedia.", "warning");
+        });
+    }
+
+    async function installPortalApp() {
+      if (!deferredInstallPrompt) {
+        showToast("Gunakan menu peramban “Tambahkan ke layar utama” untuk memasang aplikasi.", "info");
+        return;
+      }
+
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("install-app-button").classList.add("hidden");
+      if (outcome === "accepted") showToast("Portal UTBK berhasil dipasang.", "success");
+    }
+
+    function readChallengeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const subtestCode = params.get("subtest")?.toUpperCase();
+      const weekKey = params.get("week")?.toLowerCase();
+      const validCodes = SUBTEST_META.map((item) => item.code);
+      if (!validCodes.includes(subtestCode) || !["minggu1", "minggu2", "minggu3", "minggu4"].includes(weekKey)) {
+        return null;
+      }
+      if (!bankSoal[subtestCode]?.[weekKey]?.length) return null;
+      return { subtestCode, weekKey };
+    }
+
+    function startChallengePackage() {
+      if (!challengeContext) return;
+      currentWeekKey = challengeContext.weekKey;
+      selectedTimerMode = "timed";
+      startExam(challengeContext.subtestCode, challengeContext.weekKey);
+    }
+
+    async function copyChallengeLink(subtestCode = currentSubtestCode, weekKey = currentWeekKey) {
+      if (!bankSoal[subtestCode]?.[weekKey]?.length) {
+        showToast("Pilih paket soal yang tersedia sebelum membuat tautan tantangan.", "warning");
+        return;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set("subtest", subtestCode);
+      url.searchParams.set("week", weekKey);
+      const link = url.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Tantangan Simulasi UTBK-SNBT", url: link });
+          showToast("Tautan paket berhasil dibagikan.", "success");
+          return;
+        }
+        await navigator.clipboard.writeText(link);
+        showToast("Tautan tantangan berhasil disalin.", "success");
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        console.warn("Native link sharing failed; trying clipboard fallback:", error);
+        try {
+          const field = document.createElement("textarea");
+          field.value = link;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Clipboard fallback was rejected.");
+          showToast("Tautan tantangan berhasil disalin.", "success");
+        } catch (fallbackError) {
+          console.error("Challenge link copy failed:", fallbackError);
+          window.prompt("Salin tautan paket tantangan ini:", link);
+        }
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      document.getElementById("install-app-button")?.classList.remove("hidden");
+    });
 
     function loadUIPreferences() {
       const defaults = { darkMode: false, readingFontSize: "normal" };
@@ -1458,6 +1566,16 @@
       document.getElementById("week-select-title").textContent = `${meta.icon} ${meta.name}`;
       document.getElementById("week-select-desc").textContent = meta.description;
 
+      const challengeBanner = document.getElementById("challenge-banner");
+      if (challengeBanner) {
+        const isChallengeTarget = challengeContext?.subtestCode === code;
+        challengeBanner.classList.toggle("hidden", !isChallengeTarget);
+        if (isChallengeTarget) {
+          document.getElementById("challenge-description").textContent =
+            `Teman mengajak Anda mengerjakan ${meta.name}, ${formatWeekLabel(challengeContext.weekKey)} bersama. Mulai paket yang sama saat siap.`;
+        }
+      }
+
       setExamTimerMode(selectedTimerMode);
       renderWeeksGrid();
       showScreen("screen-week-select");
@@ -1518,6 +1636,13 @@
                 class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
               >
                 🚀 Mulai Simulasi ${formatWeekLabel(w.key)}
+              </button>
+              <button
+                type="button"
+                onclick="copyChallengeLink('${currentSubtestCode}', '${w.key}')"
+                class="w-full py-2 px-4 rounded-xl text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer"
+              >
+                🔗 Bagikan Paket Ini
               </button>
             </div>
           `;
@@ -2184,9 +2309,23 @@
       return { correct, wrong, empty, total: questions.length, items };
     }
 
+    function getDifficultyWeight(question) {
+      return { easy: 1, medium: 1.5, hard: 2 }[question.difficulty] || 1.5;
+    }
+
+    function calculateWeightedScore(items) {
+      const totalWeight = items.reduce((sum, item) => sum + getDifficultyWeight(item.questionObj), 0);
+      if (totalWeight === 0) return 200;
+      const earnedWeight = items.reduce(
+        (sum, item) => sum + (item.status === "correct" ? getDifficultyWeight(item.questionObj) : 0),
+        0
+      );
+      return Math.max(200, Math.min(1000, Math.round(200 + (earnedWeight / totalWeight) * 800)));
+    }
+
     function saveWeeklyScore(subtestCode, weekKey, result) {
       const accuracy = result.total ? Math.round((result.correct / result.total) * 100) : 0;
-      const score = result.total ? Math.round(200 + (result.correct / result.total) * 800) : 200;
+      const score = calculateWeightedScore(result.items);
       if (!db.weeklyScores[subtestCode]) db.weeklyScores[subtestCode] = {};
       const previous = db.weeklyScores[subtestCode][weekKey];
       if (!previous || score >= previous.score) {
@@ -2239,14 +2378,14 @@
       const wrong = items.filter((item) => item.status === "wrong").length;
       const empty = items.filter((item) => item.status === "empty").length;
       const accuracy = total ? Math.round((correct / total) * 100) : 0;
-      const irtScore = total ? Math.round(200 + (correct / total) * 800) : 200;
+      const weightedScore = calculateWeightedScore(items);
       lastResultData = {
         studentName: db.studentName.trim() || "Tamu Simulasi UTBK",
         subtestCode: "MARATHON",
         weekKey: marathon.weekKey,
         marathon: true,
         segmentResults: marathon.results,
-        irtScore,
+        weightedScore,
         correct,
         wrong,
         empty,
@@ -2272,16 +2411,16 @@
       const result = gradeExamSession(session);
       const { correct, wrong, empty, total, items } = result;
 
-      // Estimasi skor skala UTBK-SNBT (200 - 1000 berbasis akurasi & bobot HOTS)
+      // Skor latihan skala 200–1000 berbobot sesuai tingkat kesulitan soal.
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const { score: irtScore } = saveWeeklyScore(session.subtestCode, session.weekKey, result);
+      const { score: weightedScore } = saveWeeklyScore(session.subtestCode, session.weekKey, result);
 
       // Simpan skor terbaik ke weeklyScores[subtestCode][weekKey]
       lastResultData = {
         studentName: db.studentName.trim() || "Tamu Simulasi UTBK",
         subtestCode: session.subtestCode,
         weekKey: session.weekKey,
-        irtScore,
+        weightedScore,
         correct,
         wrong,
         empty,
@@ -2314,8 +2453,8 @@
         lastResultData.marathon
           ? `Peserta: ${lastResultData.studentName} • Full Tryout Marathon • Paket: ${formatWeekLabel(lastResultData.weekKey)}`
           : `Peserta: ${lastResultData.studentName} • Subtes: ${meta ? meta.name : lastResultData.subtestCode} (${lastResultData.subtestCode}) • Paket: ${formatWeekLabel(lastResultData.weekKey)}`;
-      document.getElementById("result-irt-score").textContent = String(lastResultData.irtScore);
-      document.getElementById("result-predicate").textContent = getScorePredicate(lastResultData.irtScore);
+      document.getElementById("result-weighted-score").textContent = String(lastResultData.weightedScore);
+      document.getElementById("result-predicate").textContent = getScorePredicate(lastResultData.weightedScore);
       document.getElementById("result-correct-count").textContent = String(lastResultData.correct);
       document.getElementById("result-wrong-count").textContent = String(lastResultData.wrong);
       document.getElementById("result-empty-count").textContent = String(lastResultData.empty);
@@ -2531,7 +2670,7 @@
         `Peserta : ${lastResultData.studentName}`,
         `Subtes  : ${lastResultData.marathon ? "Full Tryout Marathon (7 subtes)" : `${meta ? meta.name : lastResultData.subtestCode} (${lastResultData.subtestCode})`}`,
         `Paket   : ${formatWeekLabel(lastResultData.weekKey)}`,
-        `Skor IRT: ${lastResultData.irtScore} (${getScorePredicate(lastResultData.irtScore)})`,
+        `Skor berbobot: ${lastResultData.weightedScore} (${getScorePredicate(lastResultData.weightedScore)})`,
         `Rincian : Benar ${lastResultData.correct} | Salah ${lastResultData.wrong} | Kosong ${lastResultData.empty} (Akurasi ${lastResultData.accuracy}%)`,
         "======================================"
       ].join("\n");
@@ -2700,8 +2839,14 @@
     document.addEventListener("DOMContentLoaded", () => {
       db = StorageEngine.load();
       applyUIPreferences();
+      installPortalServiceWorker();
+      challengeContext = readChallengeFromUrl();
       // Pastikan hanya layar Beranda (#screen-home) yang aktif tampil & semua layar/modal lain tersembunyi
       showScreen("screen-home");
+      if (challengeContext) {
+        selectSubtest(challengeContext.subtestCode);
+        showToast(`Paket tantangan ${challengeContext.subtestCode} ${formatWeekLabel(challengeContext.weekKey)} siap.`, "info");
+      }
     });
   </script>
 </body>

@@ -2524,7 +2524,7 @@ Object.values(window.bankSoal).forEach((subtest) => {
     ...question,
     no: index + 1,
     type: question.type || "pg",
-    difficulty: question.difficulty || (index % 3 === 0 ? "hard" : "medium"),
+    difficulty: question.difficulty || (index % 3 === 0 ? "hard" : index % 3 === 1 ? "medium" : "easy"),
     category: question.category || question.topic
   }));
 });

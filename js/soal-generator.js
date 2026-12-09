@@ -10,7 +10,7 @@
     return {
       no,
       type: "pg",
-      difficulty: no % 3 === 0 ? "hard" : "medium",
+      difficulty: no % 3 === 0 ? "hard" : no % 3 === 2 ? "medium" : "easy",
       category,
       stimulus,
       question,

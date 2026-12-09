@@ -26,7 +26,10 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 - **Variasi Bentuk Soal:** Renderer mendukung pilihan ganda, tabel pilihan majemuk benar/salah, dan isian singkat.
 - **Diagnostik Topik:** Hasil menampilkan hingga tiga kategori dengan persentase kesalahan tertinggi dan tautan ke materi subtes terkait.
 - **Aksesibilitas Bacaan:** Preferensi mode gelap dan ukuran stimulus Normal, Besar, atau Ekstra Besar disimpan di peramban.
-- **Evaluasi & Pembahasan Lengkap:** Menampilkan skor skala 100, estimasi skor IRT (200–1000), analisis performa per kategori materi, pembahasan detail setiap soal, **Kartu Rapor Siap Salin**, serta fitur **Cetak / Simpan PDF Pembahasan**.
+- **Skor berbobot kesulitan:** Estimasi skala 200–1000 menghitung proporsi bobot jawaban benar dengan bobot mudah 1, sedang 1,5, dan sulit 2; skor ini merupakan estimasi latihan, bukan hasil kalibrasi psikometrik resmi.
+- **Tantang Teman:** Bagikan tautan berisi kode subtes dan minggu agar teman membuka paket yang sama.
+- **PWA & mode offline:** Pasang aplikasi dari peramban; setelah aset berhasil dicache saat online, halaman dan bank soal dapat digunakan tanpa koneksi.
+- **Evaluasi & Pembahasan Lengkap:** Menampilkan skor skala 100, estimasi skor berbobot (200–1000), analisis performa per kategori materi, pembahasan detail setiap soal, **Kartu Rapor Siap Salin**, serta fitur **Cetak / Simpan PDF Pembahasan**.
 - **Bookmark Soal Sulit:** Menyimpan soal-soal penting dari tiap minggu untuk diulas kembali kapan saja.
 
 ---
@@ -35,6 +38,11 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 
 ```text
 ├── index.html          # UI, CSS, renderer soal, timer, dan analitik
+├── manifest.json       # Metadata aplikasi terpasang
+├── sw.js               # Cache app shell, paket soal, dan fallback offline
+├── icons/
+│   ├── utbk-192.svg    # Ikon aplikasi
+│   └── utbk-512.svg    # Ikon aplikasi resolusi tinggi
 ├── js/
 │   ├── materi.js          # Materi dan contoh terapan tujuh subtes
 │   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
@@ -56,6 +64,9 @@ Unduh atau *clone* repositori ini, lalu buka file `index.html` langsung mengguna
 Bank soal berada di direktori `js/` dan dimuat oleh `index.html` sebelum logika aplikasi. Setiap paket berisi jumlah soal sesuai proporsi tujuh subtes: PU 35, PPU 20, PBM 20, PK 20, LBI 30, LBE 20, dan PM 20. Modul generator membentuk soal ke format yang digunakan aplikasi; file mingguan menentukan paket yang dimuat.
 
 Materi di `js/materi.js` mencakup rangkuman serta contoh soal terapan dan pembahasan untuk tiap subtes. Muat seluruh modul data sebelum logika aplikasi. Perubahan pada file-file tersebut akan dipublikasikan bersama situs GitHub Pages.
+
+### 3. Pemasangan & Penggunaan Offline
+Buka situs melalui HTTPS GitHub Pages saat online, lalu gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Setelah service worker aktif dan halaman dibuka satu kali saat online, app shell dan paket soal disediakan dari cache ketika offline. Tautan tantangan memakai parameter `subtest` dan `week`, misalnya `?subtest=PU&week=minggu2`.
 
 ---
 

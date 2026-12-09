@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#4f46e5"/>
+  <path d="M37 49h118v20H37zM50 82h92v18H50zM62 112h68v18H62z" fill="#fff"/>
+  <text x="96" y="163" fill="#e0e7ff" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">SNBT</text>
+</svg>
