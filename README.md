@@ -61,6 +61,7 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 │   └── soal-minggu4.js    # Bank soal Minggu 4
 ├── tests/
 │   ├── bank-soal.test.js       # Kuota, skema, dan kompatibilitas bank soal
+│   ├── pwa.test.js             # Manifest, app-shell cache, dan strategi offline
 │   ├── soal-generator.test.js  # Validasi pembentuk soal
 │   └── scoring.test.js         # Skor berbobot dan tautan tantangan
 ├── .github/
@@ -124,7 +125,7 @@ npm run validate
 `npm test` menjalankan tes bawaan Node.js untuk generator dan bank soal, `npm run lint` memeriksa JavaScript dengan ESLint, dan `npm run validate` menjalankan keduanya. CI GitHub menjalankan instalasi terkunci, lint, dan tes pada setiap push ke `main` serta pull request menuju `main`.
 
 ### 4. Pemasangan & Penggunaan Offline
-Buka situs melalui HTTPS GitHub Pages saat online, lalu gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Setelah service worker aktif dan halaman dibuka satu kali saat online, app shell dan paket soal disediakan dari cache ketika offline. Tautan tantangan memakai parameter `subtest` dan `week`, misalnya `?subtest=PU&week=minggu2`.
+Buka situs melalui HTTPS GitHub Pages saat online. Indikator **Offline Ready** muncul setelah service worker aktif dan app shell tersimpan di cache; jika sedang tanpa jaringan, indikator berubah menjadi **Mode Offline**. Gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Paket soal dan JavaScript lokal tersedia dari cache untuk penggunaan offline. Tautan tantangan memakai parameter `subtest`, `week`, dan parameter `target` opsional, misalnya `?subtest=PU&week=minggu2&target=820`.
 
 ---
 

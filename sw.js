@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -82,19 +82,15 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put("./index.html", response.clone());
-        }
-        return response;
-      } catch (error) {
-        const cache = await caches.open(CACHE_NAME);
-        const cached = await cache.match(request) || await cache.match("./index.html");
-        if (cached) return cached;
-        throw error;
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request) || await cache.match("./index.html");
+      if (cached) return cached;
+
+      const response = await fetch(request);
+      if (response.ok) {
+        await cache.put("./index.html", response.clone());
       }
+      return response;
     })());
     return;
   }

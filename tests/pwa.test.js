@@ -1,0 +1,158 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const origin = "https://utbk.example.test";
+const serviceWorkerSource = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+
+function createServiceWorkerHarness() {
+  const handlers = new Map();
+  const entries = new Map();
+  const cacheCalls = { addAll: [], fetch: 0 };
+
+  function cacheKey(request) {
+    const url = typeof request === "string" ? new URL(request, origin) : new URL(request.url);
+    return url.href;
+  }
+
+  const cache = {
+    async addAll(requests) {
+      cacheCalls.addAll = requests;
+      for (const request of requests) {
+        entries.set(cacheKey(request), `cached:${request}`);
+      }
+    },
+    async match(request) {
+      const value = entries.get(cacheKey(request));
+      return value === undefined ? undefined : { value };
+    },
+    async put(request, response) {
+      entries.set(cacheKey(request), response);
+    }
+  };
+  const sandbox = {
+    AbortSignal,
+    Request,
+    URL,
+    console,
+    caches: {
+      async open() {
+        return cache;
+      },
+      async keys() {
+        return [];
+      },
+      async delete() {
+        return true;
+      }
+    },
+    async fetch() {
+      cacheCalls.fetch += 1;
+      return {
+        ok: true,
+        type: "opaque",
+        clone() {
+          return this;
+        }
+      };
+    },
+    self: {
+      location: { origin },
+      clients: { async claim() {} },
+      addEventListener(type, handler) {
+        handlers.set(type, handler);
+      },
+      async skipWaiting() {}
+    }
+  };
+
+  vm.runInNewContext(serviceWorkerSource, sandbox, { filename: "sw.js" });
+  return { cacheCalls, entries, handlers };
+}
+
+async function installServiceWorker(harness) {
+  let installPromise;
+  harness.handlers.get("install")({
+    waitUntil(promise) {
+      installPromise = promise;
+    }
+  });
+  await installPromise;
+}
+
+test("PWA manifest is installable and references existing local icons", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+
+  assert.match(html, /id="offline-status-badge" role="status" aria-live="polite"/);
+  assert.match(html, /function updateOfflineStatus\(/);
+  assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/);
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "./");
+  assert.equal(manifest.scope, "./");
+  assert.equal(manifest.lang, "id");
+  assert.ok(html.includes('<link rel="manifest" href="./manifest.json" />'));
+  assert.ok(manifest.icons.length >= 2);
+
+  for (const icon of manifest.icons) {
+    const iconPath = path.join(root, icon.src.replace(/^\.\//, ""));
+    assert.ok(fs.existsSync(iconPath), `Missing PWA icon: ${icon.src}`);
+    assert.equal(icon.type, "image/svg+xml");
+    assert.match(icon.sizes, /^\d+x\d+$/);
+  }
+});
+
+test("service worker precaches all app-shell assets and every browser JavaScript module", async () => {
+  const harness = createServiceWorkerHarness();
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+
+  await installServiceWorker(harness);
+
+  assert.ok(harness.cacheCalls.addAll.includes("./index.html"));
+  assert.ok(harness.cacheCalls.addAll.includes("./manifest.json"));
+  assert.ok(harness.cacheCalls.addAll.includes("./js/scoring.js"));
+  for (const asset of harness.cacheCalls.addAll) {
+    if (!asset.startsWith("./")) continue;
+    const localPath = path.join(root, asset === "./" ? "index.html" : asset.slice(2));
+    assert.ok(fs.existsSync(localPath), `Missing precached app-shell asset: ${asset}`);
+  }
+
+  for (const match of html.matchAll(/<script\s+src="([^"]+)"/g)) {
+    if (/^https?:\/\//.test(match[1])) continue;
+    const asset = `./${match[1]}`;
+    assert.ok(harness.cacheCalls.addAll.includes(asset), `Browser module is not precached: ${asset}`);
+  }
+});
+
+test("service worker serves cached static assets and offline navigation cache-first", async () => {
+  const harness = createServiceWorkerHarness();
+  await installServiceWorker(harness);
+  harness.cacheCalls.fetch = 0;
+
+  let staticResponse;
+  harness.handlers.get("fetch")({
+    request: new Request(`${origin}/js/scoring.js`),
+    respondWith(response) {
+      staticResponse = response;
+    }
+  });
+  assert.equal((await staticResponse).value, "cached:./js/scoring.js");
+  assert.equal(harness.cacheCalls.fetch, 0);
+
+  let navigationResponse;
+  harness.handlers.get("fetch")({
+    request: {
+      method: "GET",
+      mode: "navigate",
+      url: `${origin}/?subtest=PU&week=minggu1`
+    },
+    respondWith(response) {
+      navigationResponse = response;
+    }
+  });
+  assert.equal((await navigationResponse).value, "cached:./index.html");
+  assert.equal(harness.cacheCalls.fetch, 0);
+});
