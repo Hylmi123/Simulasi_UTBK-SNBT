@@ -59,13 +59,11 @@ self.addEventListener("activate", (event) => {
 
     if (hasOutdatedAppCache) {
       const windows = await self.clients.matchAll({ type: "window" });
-      await Promise.all(windows.map(async (client) => {
-        try {
-          await client.navigate(client.url);
-        } catch (error) {
+      windows.forEach((client) => {
+        client.navigate(client.url).catch((error) => {
           console.warn("Updated app could not reload an open page:", error);
-        }
-      }));
+        });
+      });
     }
   })());
 });
