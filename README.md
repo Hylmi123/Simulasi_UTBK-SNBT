@@ -27,7 +27,7 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 - **Diagnostik Topik:** Hasil menampilkan hingga tiga kategori dengan persentase kesalahan tertinggi dan tautan ke materi subtes terkait.
 - **Aksesibilitas Bacaan:** Preferensi mode gelap dan ukuran stimulus Normal, Besar, atau Ekstra Besar disimpan di peramban.
 - **Skor berbobot kesulitan:** Estimasi skala 200–1000 menghitung proporsi bobot jawaban benar dengan bobot mudah 1, sedang 1,5, dan sulit 2; skor ini merupakan estimasi latihan, bukan hasil kalibrasi psikometrik resmi.
-- **Tantang Teman:** Bagikan tautan berisi kode subtes dan minggu agar teman membuka paket yang sama.
+- **Tantang Teman:** Bagikan tautan dari kartu rapor yang berisi subtes, minggu, dan target skor berbobot (200–1000); tautan paket tanpa target juga tersedia.
 - **PWA & mode offline:** Pasang aplikasi dari peramban; setelah aset berhasil dicache saat online, halaman dan bank soal dapat digunakan tanpa koneksi.
 - **Evaluasi & Pembahasan Lengkap:** Menampilkan skor skala 100, estimasi skor berbobot (200–1000), analisis performa per kategori materi, pembahasan detail setiap soal, **Kartu Rapor Siap Salin**, serta fitur **Cetak / Simpan PDF Pembahasan**.
 - **Bookmark Soal Sulit:** Menyimpan soal-soal penting dari tiap minggu untuk diulas kembali kapan saja.
@@ -46,6 +46,7 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ├── js/
 │   ├── materi.js          # Materi dan contoh terapan tujuh subtes
 │   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
+│   ├── scoring.js         # Skor berbobot kesulitan dan parser tautan tantangan
 │   ├── soal-minggu1.js    # Aggregator CommonJS untuk paket Minggu 1
 │   ├── minggu1/
 │   │   ├── pu.js          # Bank soal PU Minggu 1
@@ -60,7 +61,8 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 │   └── soal-minggu4.js    # Bank soal Minggu 4
 ├── tests/
 │   ├── bank-soal.test.js       # Kuota, skema, dan kompatibilitas bank soal
-│   └── soal-generator.test.js  # Validasi pembentuk soal
+│   ├── soal-generator.test.js  # Validasi pembentuk soal
+│   └── scoring.test.js         # Skor berbobot dan tautan tantangan
 ├── .github/
 │   ├── agents/utbk-architect.agent.md # Panduan agent repositori
 │   └── workflows/ci.yml               # Lint dan tes otomatis
@@ -88,13 +90,14 @@ index.html
 ├── js/soal-minggu2.js    → menambahkan paket minggu 2
 ├── js/soal-minggu3.js    → menambahkan paket minggu 3
 ├── js/soal-minggu4.js    → menambahkan paket minggu 4
+├── js/scoring.js         → window.UTBKScoring (skor dan URL tantangan)
 └── skrip aplikasi inline → StorageEngine, navigasi, timer, renderer, dan evaluasi
 
 manifest.json → nama, ikon, dan pengaturan aplikasi terpasang
 sw.js         → cache aset aplikasi dan fallback navigasi offline
 ```
 
-Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu 2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip klasik.
+Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu 2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip klasik. `js/scoring.js` memusatkan kalkulasi skor latihan berbobot dan validasi parameter tautan agar dapat diuji otomatis tanpa dependensi browser.
 
 ---
 

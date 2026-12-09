@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,7 +18,8 @@ const APP_SHELL = [
   "./js/soal-generator.js",
   "./js/soal-minggu2.js",
   "./js/soal-minggu3.js",
-  "./js/soal-minggu4.js"
+  "./js/soal-minggu4.js",
+  "./js/scoring.js"
 ];
 const EXTERNAL_SHELL = ["https://cdn.tailwindcss.com/"];
 

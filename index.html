@@ -406,7 +406,7 @@
       </section>
       <section id="challenge-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 class="font-extrabold text-amber-950">🤝 Paket Tantangan Teman</h3>
+          <h3 class="font-extrabold text-amber-950">🤝 Tantangan Teman</h3>
           <p id="challenge-description" class="text-xs sm:text-sm text-amber-900 mt-1">Anda menerima tautan paket tryout.</p>
         </div>
         <button type="button" id="challenge-start-button" onclick="startChallengePackage()" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 cursor-pointer">
@@ -657,9 +657,14 @@
         <!-- Tombol Ulangi Ujian -->
         <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
           <p class="text-xs text-slate-500">Skor terbaik Anda pada paket ini otomatis tercatat di grafik beranda.</p>
-          <button type="button" onclick="retryCurrentExam()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
-            🔄 Kerjakan Ulang Paket Ini
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="result-challenge-button" onclick="shareResultChallenge()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-colors cursor-pointer">
+              🤝 Tantang Teman
+            </button>
+            <button type="button" onclick="retryCurrentExam()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
+              🔄 Kerjakan Ulang Paket Ini
+            </button>
+          </div>
         </div>
       </div>
 
@@ -846,6 +851,7 @@
   <script src="js/soal-minggu2.js"></script>
   <script src="js/soal-minggu3.js"></script>
   <script src="js/soal-minggu4.js"></script>
+  <script src="js/scoring.js"></script>
   <script>
     /**
      * 1. METADATA 7 SUBTES RESMI SNPMB UTBK-SNBT
@@ -1152,15 +1158,9 @@
     }
 
     function readChallengeFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const subtestCode = params.get("subtest")?.toUpperCase();
-      const weekKey = params.get("week")?.toLowerCase();
-      const validCodes = SUBTEST_META.map((item) => item.code);
-      if (!validCodes.includes(subtestCode) || !["minggu1", "minggu2", "minggu3", "minggu4"].includes(weekKey)) {
-        return null;
-      }
-      if (!bankSoal[subtestCode]?.[weekKey]?.length) return null;
-      return { subtestCode, weekKey };
+      const challenge = window.UTBKScoring.parseChallengeUrl(window.location.href);
+      if (!challenge || !bankSoal[challenge.subtestCode]?.[challenge.weekKey]?.length) return null;
+      return challenge;
     }
 
     function startChallengePackage() {
@@ -1170,19 +1170,11 @@
       startExam(challengeContext.subtestCode, challengeContext.weekKey);
     }
 
-    async function copyChallengeLink(subtestCode = currentSubtestCode, weekKey = currentWeekKey) {
-      if (!bankSoal[subtestCode]?.[weekKey]?.length) {
-        showToast("Pilih paket soal yang tersedia sebelum membuat tautan tantangan.", "warning");
-        return;
-      }
-      const url = new URL(window.location.href);
-      url.searchParams.set("subtest", subtestCode);
-      url.searchParams.set("week", weekKey);
-      const link = url.href;
+    async function shareChallengeUrl(link, title = "Tantangan Simulasi UTBK-SNBT") {
       try {
         if (navigator.share) {
-          await navigator.share({ title: "Tantangan Simulasi UTBK-SNBT", url: link });
-          showToast("Tautan paket berhasil dibagikan.", "success");
+          await navigator.share({ title, url: link });
+          showToast("Tautan tantangan berhasil dibagikan.", "success");
           return;
         }
         await navigator.clipboard.writeText(link);
@@ -1207,6 +1199,30 @@
           window.prompt("Salin tautan paket tantangan ini:", link);
         }
       }
+    }
+
+    async function copyChallengeLink(subtestCode = currentSubtestCode, weekKey = currentWeekKey) {
+      if (!bankSoal[subtestCode]?.[weekKey]?.length) {
+        showToast("Pilih paket soal yang tersedia sebelum membuat tautan tantangan.", "warning");
+        return;
+      }
+      const link = window.UTBKScoring.createChallengeUrl(window.location.href, { subtestCode, weekKey });
+      await shareChallengeUrl(link);
+    }
+
+    async function shareResultChallenge() {
+      if (!lastResultData || lastResultData.marathon) return;
+      const { subtestCode, weekKey, weightedScore } = lastResultData;
+      if (!bankSoal[subtestCode]?.[weekKey]?.length) {
+        showToast("Paket hasil ini tidak dapat digunakan untuk membuat tantangan.", "warning");
+        return;
+      }
+      const link = window.UTBKScoring.createChallengeUrl(window.location.href, {
+        subtestCode,
+        weekKey,
+        targetScore: weightedScore
+      });
+      await shareChallengeUrl(link, `Tantangan UTBK-SNBT — Target ${weightedScore}`);
     }
 
     window.addEventListener("beforeinstallprompt", (event) => {
@@ -1577,8 +1593,11 @@
         const isChallengeTarget = challengeContext?.subtestCode === code;
         challengeBanner.classList.toggle("hidden", !isChallengeTarget);
         if (isChallengeTarget) {
+          const targetDescription = challengeContext.targetScore === null
+            ? "Tidak ada target skor khusus."
+            : `Target skor latihan: ${challengeContext.targetScore}.`;
           document.getElementById("challenge-description").textContent =
-            `Teman mengajak Anda mengerjakan ${meta.name}, ${formatWeekLabel(challengeContext.weekKey)} bersama. Mulai paket yang sama saat siap.`;
+            `Teman mengajak Anda mengerjakan ${meta.name}, ${formatWeekLabel(challengeContext.weekKey)} bersama. ${targetDescription} Mulai paket yang sama saat siap.`;
         }
       }
 
@@ -2315,18 +2334,8 @@
       return { correct, wrong, empty, total: questions.length, items };
     }
 
-    function getDifficultyWeight(question) {
-      return { easy: 1, medium: 1.5, hard: 2 }[question.difficulty] || 1.5;
-    }
-
     function calculateWeightedScore(items) {
-      const totalWeight = items.reduce((sum, item) => sum + getDifficultyWeight(item.questionObj), 0);
-      if (totalWeight === 0) return 200;
-      const earnedWeight = items.reduce(
-        (sum, item) => sum + (item.status === "correct" ? getDifficultyWeight(item.questionObj) : 0),
-        0
-      );
-      return Math.max(200, Math.min(1000, Math.round(200 + (earnedWeight / totalWeight) * 800)));
+      return window.UTBKScoring.calculateIRTScore(items);
     }
 
     function saveWeeklyScore(subtestCode, weekKey, result) {
@@ -2461,6 +2470,12 @@
           : `Peserta: ${lastResultData.studentName} • Subtes: ${meta ? meta.name : lastResultData.subtestCode} (${lastResultData.subtestCode}) • Paket: ${formatWeekLabel(lastResultData.weekKey)}`;
       document.getElementById("result-weighted-score").textContent = String(lastResultData.weightedScore);
       document.getElementById("result-predicate").textContent = getScorePredicate(lastResultData.weightedScore);
+      document.getElementById("result-challenge-button").classList.toggle(
+        "hidden",
+        lastResultData.marathon || !bankSoal[lastResultData.subtestCode]?.[lastResultData.weekKey]?.length
+      );
+      document.getElementById("result-challenge-button").textContent =
+        `🤝 Tantang Teman (Target ${lastResultData.weightedScore})`;
       document.getElementById("result-correct-count").textContent = String(lastResultData.correct);
       document.getElementById("result-wrong-count").textContent = String(lastResultData.wrong);
       document.getElementById("result-empty-count").textContent = String(lastResultData.empty);
