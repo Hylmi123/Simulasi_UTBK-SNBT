@@ -40,15 +40,21 @@ test("secondary screens, conditional banners, and overlays start hidden", () => 
 
 test("dark theme defines the requested high-contrast palette and readable controls", () => {
   const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
-  assert.match(style, /body\.dark-mode\s*\{[^}]*background-color:\s*#0f172a/s);
-  assert.match(style, /body\.dark-mode \.bg-white[^}]*background-color:\s*#1e293b\s*!important/s);
+  assert.match(style, /body\.dark-mode\s*\{[^}]*background-color:\s*#09111e/s);
+  assert.match(style, /body\.dark-mode \.bg-white[^}]*background-color:\s*#111c33\s*!important/s);
   assert.match(style, /body\.dark-mode \.text-slate-900[^}]*color:\s*#f8fafc\s*!important/s);
   assert.match(style, /body\.dark-mode \.text-slate-700[^}]*color:\s*#cbd5e1\s*!important/s);
   assert.match(style, /body\.dark-mode \.text-emerald-950[^}]*color:\s*#6ee7b7\s*!important/s);
   assert.match(style, /body\.dark-mode \.text-rose-950[^}]*color:\s*#fda4af\s*!important/s);
-  assert.match(style, /body\.dark-mode \[class\*="border-slate-"\][^}]*border-color:\s*#334155\s*!important/s);
-  assert.match(style, /body\.dark-mode input,[\s\S]*?background-color:\s*#0f172a\s*!important/);
+  assert.match(style, /body\.dark-mode \[class\*="border-slate-"\][^}]*border-color:\s*#1e3a8a\s*!important/s);
+  assert.match(style, /body\.dark-mode input,[\s\S]*?background-color:\s*#09111e\s*!important/);
   assert.match(style, /body\.dark-mode \.bg-slate-400\s*\{[^}]*background-color:\s*#475569\s*!important;[^}]*color:\s*#ffffff\s*!important/s);
+  assert.match(style, /body\.dark-mode \.bg-indigo-600,\s*body\.dark-mode \.bg-indigo-700\s*\{\s*background-color:\s*#2563eb\s*!important/s);
+  assert.match(style, /body\.dark-mode \.bg-indigo-600:hover[\s\S]*?background-color:\s*#1d4ed8\s*!important/s);
+  assert.match(style, /html,\s*body\s*\{[^}]*background-color:\s*#f0f6ff/s);
+  assert.match(style, /body:not\(\.dark-mode\) \[class\*="border-slate-"\][\s\S]*?border-color:\s*#bfdbfe\s*!important/s);
+  assert.match(html, /#screen-home > header[\s\S]*?bg-\[#1e3a8a\][\s\S]*?text-white/);
+  assert.match(html, /#screen-exam[\s\S]*?bg-\[#0b192c\]/);
 });
 
 test("bookmark and result-filter counters have no leading space before zero", () => {
@@ -73,7 +79,7 @@ test("reading font control exists only inside the exam screen and layout clips h
   assert.ok(controlPosition > examStart && controlPosition < examEnd);
   const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
   assert.match(style, /html,\s*body\s*\{[^}]*max-width:\s*100%;[^}]*overflow-x:\s*hidden;/s);
-  assert.match(style, /body\.dark-mode #exam-q-topic\s*\{[^}]*background-color:\s*#334155\s*!important;[^}]*color:\s*#93c5fd\s*!important/s);
+  assert.match(style, /body\.dark-mode #exam-q-topic\s*\{[^}]*background-color:\s*#172554\s*!important;[^}]*color:\s*#e0f2fe\s*!important/s);
 });
 
 test("homepage includes four usage steps and three simulation-mode controls", () => {
@@ -83,4 +89,44 @@ test("homepage includes four usage steps and three simulation-mode controls", ()
   assert.match(html, /id="practice-feedback"[^>]*aria-live="polite"/);
   assert.match(html, /Skor IRT \(200–1000\)/);
   assert.match(html, /id="result-ability-info"/);
+});
+
+test("exam and result review show difficulty stars with transparent IRT parameters", () => {
+  assert.match(html, /id="exam-difficulty-badge"[^>]*class="difficulty-badge/);
+  assert.match(html, /function renderDifficultyBadge\(question, id = ""\)/);
+  assert.match(html, /window\.UTBKScoring\.getDifficultyMeta\(question\)/);
+  assert.match(html, /\$\{difficultyBadge\}/);
+  assert.match(html, /difficulty-stars/);
+  assert.match(html, /\.difficulty-easy\s*\{[^}]*#e0f2fe/s);
+  assert.match(html, /\.difficulty-medium\s*\{[^}]*#fef3c7/s);
+  assert.match(html, /\.difficulty-hard\s*\{[^}]*#f43f5e/s);
+});
+
+test("simulation modes and material action are concise, clear interactive controls", () => {
+  for (const [id, label, detail] of [
+    ["mode-btn-timed", "Mode CBT", "Timer resmi SNPMB"],
+    ["mode-btn-relaxed", "Mode Santai", "Tanpa batas waktu"],
+    ["mode-btn-practice", "Mode Latihan", "Pembahasan per soal"]
+  ]) {
+    const tag = html.match(new RegExp(`<button[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/button>`))?.[0] || "";
+    assert.ok(tag.includes(label), `${id} must include its concise mode label`);
+    assert.ok(tag.includes(detail), `${id} must include its concise detail`);
+    assert.match(tag, /class="[^"]*mode-option/);
+    assert.match(tag, /mode-check/);
+  }
+  assert.match(html, /class="material-action[^"]*"[\s\S]*?material-action-arrow[^>]*>→/);
+  assert.doesNotMatch(html, /Gunakan Mode Standar CBT untuk melatih/);
+  const subtestDescriptions = [...html.matchAll(/description:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(subtestDescriptions.length, 7);
+  assert.ok(subtestDescriptions.every((description) => description.split(/\s+/).length <= 12));
+});
+
+test("mobile question navigation uses two columns with the next button beside previous", () => {
+  const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
+  assert.match(style, /\.exam-question-navigation\s*\{[^}]*grid-template-columns:\s*1fr auto 1fr/s);
+  assert.match(style, /@media\s*\(max-width:\s*600px\)\s*\{[\s\S]*?\.exam-question-navigation\s*\{[^}]*grid-template-columns:\s*1fr 1fr/s);
+  assert.match(style, /#btn-next-q\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1/s);
+  assert.match(style, /#btn-clear-answer\s*\{[^}]*grid-column:\s*1\s*\/\s*-1;[^}]*grid-row:\s*2/s);
+  assert.match(html, /id="exam-question-navigation" class="exam-question-navigation/);
+  assert.match(html, /id="btn-clear-answer"/);
 });

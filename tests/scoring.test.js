@@ -9,6 +9,7 @@ const {
   createChallengeUrl,
   estimateIRTAbility,
   evaluateChallengeDuel,
+  getDifficultyMeta,
   getDifficultyWeight,
   getIRTParameters,
   parseChallengeParams,
@@ -37,6 +38,61 @@ test("3PL item parameters follow difficulty and question type", () => {
   assert.deepEqual(getIRTParameters({ difficulty: "medium", type: "complex_table" }), {
     a: 1.15, b: 0, c: 0
   });
+});
+
+test("difficulty metadata maps standard IRT difficulties to transparent star badges", () => {
+  assert.deepEqual(getDifficultyMeta({
+    difficulty: "easy",
+    type: "pg",
+    options: ["a", "b", "c", "d", "e"]
+  }), {
+    starCount: 2,
+    starText: "★★☆☆☆",
+    label: "Mudah",
+    a: 0.85,
+    b: -1.2,
+    c: 0.2
+  });
+  assert.deepEqual(getDifficultyMeta({
+    difficulty: "medium",
+    type: "pg",
+    options: ["a", "b", "c", "d", "e"]
+  }), {
+    starCount: 3,
+    starText: "★★★☆☆",
+    label: "Sedang",
+    a: 1.15,
+    b: 0,
+    c: 0.2
+  });
+  assert.deepEqual(getDifficultyMeta({
+    difficulty: "hard",
+    type: "pg",
+    options: ["a", "b", "c", "d", "e"]
+  }), {
+    starCount: 5,
+    starText: "★★★★★",
+    label: "HOTS",
+    a: 1.45,
+    b: 1.35,
+    c: 0.2
+  });
+});
+
+test("difficulty metadata maps explicit b values and 1-5 levels proportionally", () => {
+  assert.equal(getDifficultyMeta({ b: -2 }).starCount, 1);
+  assert.equal(getDifficultyMeta({ b: 0 }).starCount, 3);
+  assert.equal(getDifficultyMeta({ b: 2 }).starCount, 5);
+  assert.deepEqual(getDifficultyMeta({ difficultyLevel: 4, type: "short_answer" }), {
+    starCount: 4,
+    starText: "★★★★☆",
+    label: "HOTS",
+    a: 1.45,
+    b: 0.7,
+    c: 0
+  });
+  assert.equal(getDifficultyMeta({ difficulty: 1 }).starCount, 1);
+  assert.equal(getDifficultyMeta({ difficulty: 5 }).starCount, 5);
 });
 
 test("3PL probability increases with ability and respects the guessing floor", () => {

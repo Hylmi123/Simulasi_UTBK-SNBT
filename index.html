@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Simulasi UTBK-SNBT Lengkap — 7 Subtes Resmi SNPMB</title>
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#2563eb" />
   <meta name="description" content="Portal simulasi UTBK-SNBT tujuh subtes, tryout marathon, analitik, dan akses offline." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icons/utbk-192.svg" type="image/svg+xml" />
@@ -19,7 +19,7 @@
       max-width: 100%;
       overflow-x: hidden;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: #f8fafc;
+      background-color: #f0f6ff;
       color: #0f172a;
       margin: 0;
       padding: 0;
@@ -72,7 +72,7 @@
       font-size: var(--reading-font-size, 1rem);
     }
     body.dark-mode {
-      background-color: #0f172a;
+      background-color: #09111e;
       color: #f8fafc;
     }
     body.dark-mode .bg-white,
@@ -92,11 +92,11 @@
     body.dark-mode [class*="bg-blue-50"],
     body.dark-mode [class*="bg-blue-100"],
     body.dark-mode [class*="bg-violet-50"] {
-      background-color: #1e293b !important;
+      background-color: #111c33 !important;
     }
     body.dark-mode [class*="bg-gradient"] {
       background-image: none !important;
-      background-color: #1e293b !important;
+      background-color: #111c33 !important;
     }
     body.dark-mode .text-slate-900,
     body.dark-mode .text-slate-800 {
@@ -115,7 +115,7 @@
     body.dark-mode .text-indigo-700,
     body.dark-mode .text-indigo-600,
     body.dark-mode .text-indigo-500 {
-      color: #c7d2fe !important;
+      color: #38bdf8 !important;
     }
     body.dark-mode .text-amber-950,
     body.dark-mode .text-amber-900,
@@ -150,7 +150,7 @@
     body.dark-mode [class*="bg-amber-50"],
     body.dark-mode [class*="bg-emerald-50"],
     body.dark-mode [class*="bg-rose-50"] {
-      border-color: #334155 !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode [class*="border-slate-"],
     body.dark-mode [class*="border-indigo-"],
@@ -158,7 +158,7 @@
     body.dark-mode [class*="border-emerald-"],
     body.dark-mode [class*="border-rose-"],
     body.dark-mode [class*="border-blue-"] {
-      border-color: #334155 !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode .text-white {
       color: #ffffff !important;
@@ -170,26 +170,26 @@
     body.dark-mode #marathon-results-card,
     body.dark-mode #duel-results-card,
     body.dark-mode #modal-challenge-builder > div {
-      background-color: #1e293b !important;
+      background-color: #111c33 !important;
       color: #f8fafc !important;
-      border-color: #334155 !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode #exam-q-topic {
-      background-color: #334155 !important;
-      color: #93c5fd !important;
-      border-color: #475569 !important;
+      background-color: #172554 !important;
+      color: #e0f2fe !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode .stimulus-table th,
     body.dark-mode .stimulus-table td {
-      background-color: #1e293b !important;
+      background-color: #111c33 !important;
       color: #f8fafc !important;
-      border-color: #334155 !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode input,
     body.dark-mode select {
-      background-color: #0f172a !important;
+      background-color: #09111e !important;
       color: #f8fafc !important;
-      border-color: #64748b !important;
+      border-color: #1e3a8a !important;
     }
     body.dark-mode input::placeholder {
       color: #cbd5e1 !important;
@@ -224,6 +224,228 @@
     }
     body.dark-mode .bg-blue-600 {
       background-color: #1d4ed8 !important;
+    }
+    body.dark-mode .bg-indigo-600,
+    body.dark-mode .bg-indigo-700 {
+      background-color: #2563eb !important;
+    }
+    body.dark-mode .bg-indigo-600:hover,
+    body.dark-mode .bg-indigo-700:hover {
+      background-color: #1d4ed8 !important;
+    }
+    body.dark-mode [class*="border-slate-"],
+    body.dark-mode [class*="border-indigo-"],
+    body.dark-mode [class*="border-blue-"] {
+      border-color: #1e3a8a !important;
+    }
+    html,
+    body {
+      background-color: #f0f6ff;
+    }
+    body.dark-mode,
+    body.dark-mode .bg-slate-100,
+    body.dark-mode .bg-slate-50 {
+      background-color: #09111e !important;
+    }
+    body.dark-mode .bg-white,
+    body.dark-mode [class*="bg-slate-50"],
+    body.dark-mode [class*="bg-slate-100"],
+    body.dark-mode [class*="bg-slate-200"],
+    body.dark-mode [class*="bg-indigo-50"],
+    body.dark-mode [class*="bg-blue-50"] {
+      background-color: #111c33 !important;
+    }
+    body:not(.dark-mode) [class*="border-slate-"],
+    body:not(.dark-mode) [class*="border-indigo-"],
+    body:not(.dark-mode) [class*="border-blue-"] {
+      border-color: #bfdbfe !important;
+    }
+    body:not(.dark-mode) .bg-indigo-600,
+    body:not(.dark-mode) .bg-indigo-700 {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+    body:not(.dark-mode) .bg-indigo-600:hover,
+    body:not(.dark-mode) .bg-indigo-700:hover {
+      background-color: #1d4ed8 !important;
+    }
+    body:not(.dark-mode) #screen-home > header,
+    body:not(.dark-mode) #screen-week-select > header,
+    body:not(.dark-mode) #screen-materi > header {
+      background-color: #1e3a8a !important;
+      border-color: #1e3a8a !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode #screen-home > header,
+    body.dark-mode #screen-week-select > header,
+    body.dark-mode #screen-materi > header,
+    #screen-exam > header {
+      background-color: #0b192c !important;
+      border-color: #1e3a8a !important;
+      color: #ffffff !important;
+    }
+    body:not(.dark-mode) #screen-home > header .text-slate-900 {
+      color: #ffffff !important;
+    }
+    body.dark-mode #screen-home > header .bg-white,
+    body.dark-mode #screen-home > header .text-slate-900 {
+      color: #0f172a !important;
+    }
+    body.dark-mode #screen-home > header #home-menu-panel [class*="text-slate-"] {
+      color: #334155 !important;
+    }
+    body.dark-mode #screen-home > header .bg-white {
+      background-color: #ffffff !important;
+    }
+    .mode-option {
+      min-width: 9.5rem;
+      flex: 1 1 9.5rem;
+      border: 1px solid #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      text-align: left;
+    }
+    .mode-option:hover {
+      background: #dbeafe;
+    }
+    .mode-option.is-active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    body.dark-mode .mode-option {
+      background: #172554;
+      color: #e0f2fe;
+      border-color: #2563eb;
+    }
+    body.dark-mode .mode-option:hover {
+      background: #1e3a8a;
+    }
+    body.dark-mode .mode-option.is-active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .mode-check {
+      opacity: 0;
+    }
+    .mode-option.is-active .mode-check {
+      opacity: 1;
+    }
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .difficulty-badge .difficulty-stars {
+      letter-spacing: 0.06em;
+    }
+    .difficulty-easy {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #075985;
+    }
+    .difficulty-medium {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+    .difficulty-hard {
+      background: #f43f5e;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    body.dark-mode .difficulty-easy {
+      background: #0c4a6e;
+      border-color: #0284c7;
+      color: #e0f2fe;
+    }
+    body.dark-mode .difficulty-medium {
+      background: #78350f;
+      border-color: #d97706;
+      color: #fef3c7;
+    }
+    body.dark-mode .difficulty-hard {
+      background: #be123c;
+      border-color: #f43f5e;
+      color: #ffffff;
+    }
+    .exam-question-navigation {
+      display: grid;
+      width: 100%;
+      box-sizing: border-box;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    #btn-prev-q {
+      justify-self: start;
+    }
+    #btn-clear-answer {
+      justify-self: center;
+    }
+    #btn-next-q {
+      justify-self: end;
+    }
+    @media (max-width: 600px) {
+      .exam-question-navigation {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+      #btn-prev-q,
+      #btn-next-q {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding-inline: 0.5rem;
+      }
+      #btn-prev-q {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      #btn-next-q {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      #btn-clear-answer {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+    #btn-next-q {
+      overflow-wrap: anywhere;
+    }
+    .difficulty-indicator-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .material-action {
+      background: #dbeafe;
+      border: 1px solid #3b82f6;
+      color: #1e3a8a;
+    }
+    .material-action:hover {
+      background: #bfdbfe;
+    }
+    body.dark-mode .material-action {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    body.dark-mode .material-action:hover {
+      background: #2563eb;
+    }
+    .material-action-arrow {
+      margin-left: auto;
+      font-size: 1rem;
     }
     /* CSS Khusus Mode Cetak / Simpan PDF Pembahasan */
     @media print {
@@ -276,7 +498,7 @@
   <!-- ===================================================================== -->
   <div id="screen-home" class="screen-view flex-1 flex flex-col">
     <!-- Header Beranda -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header class="bg-[#1e3a8a] text-white border-b border-[#1e3a8a] sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
@@ -284,7 +506,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">Portal Simulasi UTBK-SNBT</h1>
+              <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Portal Simulasi UTBK-SNBT</h1>
             </div>
           </div>
         </div>
@@ -477,8 +699,8 @@
             </p>
           </div>
           <div class="shrink-0">
-            <button type="button" onclick="openMateriScreen()" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer">
-              📖 Baca Rangkuman Materi &amp; Trik Cepat
+            <button type="button" onclick="openMateriScreen()" class="material-action w-full md:w-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+              <span>📖 Baca Rangkuman Materi &amp; Trik Cepat</span><span class="material-action-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -487,17 +709,19 @@
         <div class="mt-5 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Mode Simulasi:</span>
-            <p class="text-xs text-slate-500">Gunakan Mode Standar CBT untuk melatih manajemen waktu asli SNPMB.</p>
           </div>
-          <div class="flex flex-wrap gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 self-start sm:self-auto">
-            <button type="button" id="mode-btn-timed" onclick="setExamTimerMode('timed')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-all cursor-pointer">
-              ⏱ Mode CBT (Timer Resmi)
+          <div class="grid w-full grid-cols-1 gap-2 self-start sm:grid-cols-3 sm:self-auto">
+            <button type="button" id="mode-btn-timed" onclick="setExamTimerMode('timed')" class="mode-option is-active rounded-xl px-3 py-2.5 text-xs font-bold transition-all cursor-pointer" aria-pressed="true">
+              <span class="flex items-center justify-between gap-2"><span>⏱ Mode CBT</span><span class="mode-check" aria-hidden="true">✔</span></span>
+              <span class="mt-1 block text-[11px] font-medium opacity-80">Timer resmi SNPMB</span>
             </button>
-            <button type="button" id="mode-btn-relaxed" onclick="setExamTimerMode('relaxed')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-              🌿 Mode Santai (Tanpa Timer)
+            <button type="button" id="mode-btn-relaxed" onclick="setExamTimerMode('relaxed')" class="mode-option rounded-xl px-3 py-2.5 text-xs font-semibold transition-all cursor-pointer" aria-pressed="false">
+              <span class="flex items-center justify-between gap-2"><span>🌿 Mode Santai</span><span class="mode-check" aria-hidden="true">✔</span></span>
+              <span class="mt-1 block text-[11px] font-medium opacity-80">Tanpa batas waktu</span>
             </button>
-            <button type="button" id="mode-btn-practice" onclick="setExamTimerMode('practice')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
-              ⚡ Mode Latihan (Pembahasan Per Soal)
+            <button type="button" id="mode-btn-practice" onclick="setExamTimerMode('practice')" class="mode-option rounded-xl px-3 py-2.5 text-xs font-semibold transition-all cursor-pointer" aria-pressed="false">
+              <span class="flex items-center justify-between gap-2"><span>⚡ Mode Latihan</span><span class="mode-check" aria-hidden="true">✔</span></span>
+              <span class="mt-1 block text-[11px] font-medium opacity-80">Pembahasan per soal</span>
             </button>
           </div>
         </div>
@@ -563,7 +787,7 @@
   <!-- ===================================================================== -->
   <div id="screen-exam" class="screen-view hidden flex-1 flex flex-col bg-slate-100">
     <!-- Top Bar Ujian -->
-    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <header class="bg-[#0b192c] text-white border-b border-[#1e3a8a] sticky top-0 z-30 shadow-md">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <button type="button" id="exam-exit-button" onclick="exitExamToHome()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold shrink-0 transition-colors cursor-pointer" title="Simpan & Keluar ke Beranda">
@@ -604,9 +828,12 @@
       <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
         <!-- Sub-header Nomor Soal & Aksi Tandai -->
         <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
+          <div class="difficulty-indicator-row">
             <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs sm:text-sm">
               Soal No. <span id="exam-q-number">1</span> <span class="font-normal opacity-80">dari <span id="exam-q-total">35</span></span>
+            </span>
+            <span id="exam-difficulty-badge" class="difficulty-badge difficulty-medium" aria-live="polite">
+              <span class="difficulty-stars">★★★☆☆</span><span>Sedang (b: 0.0)</span>
             </span>
             <span id="exam-q-topic" class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-700 text-xs font-semibold">
               Topik Soal
@@ -651,12 +878,12 @@
         </div>
 
         <!-- Footer Navigasi Sebelumnya / Berikutnya -->
-        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+        <div id="exam-question-navigation" class="exam-question-navigation px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200">
           <button type="button" id="btn-prev-q" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
             ← Sebelumnya
           </button>
 
-          <button type="button" onclick="clearCurrentAnswer()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer">
+          <button type="button" id="btn-clear-answer" onclick="clearCurrentAnswer()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer">
             Hapus Pilihan
           </button>
 
@@ -1057,7 +1284,7 @@
         durationMinutes: 30,
         color: "indigo",
         icon: "🧠",
-        description: "Mengukur kemampuan penalaran induktif, deduktif, serta penalaran kuantitatif berbasis pola data dan logika formal."
+        description: "Melatih pola, logika, dan penalaran kuantitatif berbasis data."
       },
       {
         code: "PPU",
@@ -1067,7 +1294,7 @@
         durationMinutes: 15,
         color: "blue",
         icon: "🌐",
-        description: "Menguji kedalaman kosakata, hubungan semantik, makna kontekstual, pembentukan kata, dan wawasan kebahasaan."
+        description: "Mengasah kosakata, makna kontekstual, dan wawasan kebahasaan."
       },
       {
         code: "PBM",
@@ -1077,7 +1304,7 @@
         durationMinutes: 25,
         color: "cyan",
         icon: "✍️",
-        description: "Mengukur ketepatan EYD V, kalimat efektif, kepaduan paragraf, konjungsi antarkalimat, dan penyuntingan teks."
+        description: "Menguatkan EYD V, kalimat efektif, dan kepaduan paragraf."
       },
       {
         code: "PK",
@@ -1087,7 +1314,7 @@
         durationMinutes: 20,
         color: "emerald",
         icon: "📐",
-        description: "Menguji penguasaan aljabar, geometri, statistika dasar, fungsi, serta kecukupan data (P dan Q)."
+        description: "Mengasah aljabar, geometri, statistika, fungsi, dan kecukupan data."
       },
       {
         code: "LBI",
@@ -1097,7 +1324,7 @@
         durationMinutes: 42,
         color: "amber",
         icon: "📚",
-        description: "Menguji pemahaman bacaan kompleks saintek, soshum, dan sastra melalui analisis tersurat, inferensi, dan evaluasi kritis."
+        description: "Melatih analisis bacaan saintek, soshum, sastra, dan inferensi kritis."
       },
       {
         code: "LBE",
@@ -1107,7 +1334,7 @@
         durationMinutes: 20,
         color: "purple",
         icon: "🌍",
-        description: "Mengukur kemampuan memahami gagasan utama, tujuan penulis, sikap, inferensi, dan rujukan teks akademik bahasa Inggris."
+        description: "Melatih gagasan utama, inferensi, dan pemahaman teks akademik Inggris."
       },
       {
         code: "PM",
@@ -1117,7 +1344,7 @@
         durationMinutes: 43,
         color: "rose",
         icon: "📊",
-        description: "Menguji penerapan konsep matematika untuk memecahkan masalah kontekstual kehidupan nyata secara sistematis."
+        description: "Menerapkan matematika untuk memecahkan masalah kontekstual secara sistematis."
       }
     ];
 
@@ -1877,13 +2104,16 @@
       const padTop = 18;
       const chartH = height - padTop - padBottom;
       const barSlot = (width - padLeft - 16) / dataPoints.length;
+      const isDarkMode = document.body.classList.contains("dark-mode");
+      const axisColor = isDarkMode ? "#cbd5e1" : "#1e3a8a";
+      const gridColor = isDarkMode ? "#1e3a8a" : "#bfdbfe";
 
       let gridLines = "";
       [0, 250, 500, 750, 1000].forEach((tick) => {
         const y = padTop + chartH - (tick / 1000) * chartH;
         gridLines += `
-          <line x1="${padLeft}" y1="${y}" x2="${width - 10}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1" />
-          <text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b" font-family="Inter, sans-serif">${tick}</text>
+          <line x1="${padLeft}" y1="${y}" x2="${width - 10}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="${axisColor}" font-family="Inter, sans-serif">${tick}</text>
         `;
       });
 
@@ -1893,15 +2123,15 @@
         const x = padLeft + idx * barSlot + (barSlot - barW) / 2;
         const barH = Math.max(4, (pt.score / 1000) * chartH);
         const y = padTop + chartH - barH;
-        const fill = pt.score >= 700 ? "#10b981" : pt.score >= 500 ? "#4f46e5" : pt.score > 0 ? "#f59e0b" : "#cbd5e1";
+        const fill = pt.score >= 700 ? "#10b981" : pt.score >= 500 ? "#2563eb" : pt.score > 0 ? "#f59e0b" : "#cbd5e1";
 
         bars += `
           <g>
             <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="6" fill="${fill}" />
-            <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" font-family="JetBrains Mono, monospace">
+            <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${axisColor}" font-family="JetBrains Mono, monospace">
               ${pt.score > 0 ? pt.score : "-"}
             </text>
-            <text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" font-family="Inter, sans-serif">
+            <text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="${axisColor}" font-family="Inter, sans-serif">
               ${pt.code}
             </text>
           </g>
@@ -2013,16 +2243,16 @@
     function setExamTimerMode(mode) {
       selectedTimerMode = mode;
       const modes = {
-        timed: ["mode-btn-timed", "bg-white text-indigo-700"],
-        relaxed: ["mode-btn-relaxed", "bg-white text-emerald-700"],
-        practice: ["mode-btn-practice", "bg-white text-amber-700"]
+        timed: "mode-btn-timed",
+        relaxed: "mode-btn-relaxed",
+        practice: "mode-btn-practice"
       };
-      Object.entries(modes).forEach(([key, [id, activeClass]]) => {
+      Object.entries(modes).forEach(([key, id]) => {
         const button = document.getElementById(id);
         if (!button) return;
-        button.className = key === mode
-          ? `px-3.5 py-1.5 rounded-lg text-xs font-bold ${activeClass} shadow-sm transition-all cursor-pointer`
-          : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
+        const isActive = key === mode;
+        button.className = `mode-option rounded-xl px-3 py-2.5 text-xs ${isActive ? "font-bold is-active" : "font-semibold"} transition-all cursor-pointer`;
+        button.setAttribute("aria-pressed", String(isActive));
       });
     }
 
@@ -2032,10 +2262,10 @@
       if (!grid || !meta) return;
 
       const weeks = [
-        { key: "minggu1", label: "Paket Minggu 1 (Tryout Utama)", subtitle: "Paket lengkap berstandar HOTS SNPMB terkini" },
-        { key: "minggu2", label: "Paket Minggu 2 (Pendalaman Konsep)", subtitle: "Pendalaman penalaran, kuantitatif, dan literasi" },
-        { key: "minggu3", label: "Paket Minggu 3 (Pemantapan Strategi)", subtitle: "Pemantapan analisis data dan strategi bahasa" },
-        { key: "minggu4", label: "Paket Minggu 4 (Simulasi Akbar)", subtitle: "Integrasi konsep dalam soal HOTS kontekstual" }
+        { key: "minggu1", label: "Paket Minggu 1 (Tryout Utama)", subtitle: "Paket lengkap dengan soal HOTS standar SNPMB." },
+        { key: "minggu2", label: "Paket Minggu 2 (Pendalaman Konsep)", subtitle: "Pendalaman penalaran, kuantitatif, dan literasi." },
+        { key: "minggu3", label: "Paket Minggu 3 (Pemantapan Strategi)", subtitle: "Latihan strategi analisis data dan bahasa." },
+        { key: "minggu4", label: "Paket Minggu 4 (Simulasi Akbar)", subtitle: "Simulasi terpadu dengan soal kontekstual." }
       ];
 
       grid.innerHTML = weeks.map((w) => {
@@ -2058,7 +2288,7 @@
                   }
                 </div>
                 <h4 class="text-base font-extrabold text-slate-900">${w.label}</h4>
-                <p class="text-xs text-slate-600 mt-1">${w.subtitle}</p>
+                <p class="truncate text-xs text-slate-600 mt-1">${w.subtitle}</p>
               </div>
               <button
                 type="button"
@@ -2087,7 +2317,7 @@
                   <span class="text-xs text-slate-400">${meta.questionCount} Soal</span>
                 </div>
                 <h4 class="text-base font-bold text-slate-700">${w.label}</h4>
-                <p class="text-xs text-slate-500 mt-1">${w.subtitle}</p>
+                <p class="truncate text-xs text-slate-500 mt-1">${w.subtitle}</p>
               </div>
               <button
                 type="button"
@@ -2393,6 +2623,16 @@
       })[character]);
     }
 
+    function renderDifficultyBadge(question, id = "") {
+      const meta = window.UTBKScoring.getDifficultyMeta(question);
+      const levelClass = meta.starCount <= 2 ? "easy" : meta.starCount === 3 ? "medium" : "hard";
+      const bValue = meta.b === 0
+        ? "0.0"
+        : `${meta.b > 0 ? "+" : ""}${Number(meta.b.toFixed(2)).toString()}`;
+      const badgeId = id ? ` id="${id}"` : "";
+      return `<span${badgeId} class="difficulty-badge difficulty-${levelClass}" aria-label="${meta.starCount} dari 5 bintang, ${escapeHTML(meta.label)}, parameter kesulitan b ${bValue}"><span class="difficulty-stars" aria-hidden="true">${meta.starText}</span><span>${escapeHTML(meta.label)} (b: ${bValue})</span></span>`;
+    }
+
     function getComplexStatements(question) {
       return question.statements || question.rows || [];
     }
@@ -2449,6 +2689,8 @@
       topicBadge.textContent =
         `${q.challengeSubtestCode ? `${q.challengeSubtestCode} • ` : ""}${q.category || q.topic || "Kompetensi SNPMB"}`;
       topicBadge.classList.toggle("dark-topic-badge", document.body.classList.contains("dark-mode"));
+      const difficultyBadge = document.getElementById("exam-difficulty-badge");
+      difficultyBadge.outerHTML = renderDifficultyBadge(q, "exam-difficulty-badge");
 
       // Stimulus bacaan/tabel
       const stimBox = document.getElementById("exam-stimulus-box");
@@ -3273,6 +3515,7 @@
       container.innerHTML = filteredItems
         .map((item) => {
           const q = item.questionObj;
+          const difficultyBadge = renderDifficultyBadge(q);
           const badgeMap = {
             correct: `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">✔ Benar</span>`,
             wrong: `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">✕ Salah</span>`,
@@ -3288,6 +3531,7 @@
                 <div class="flex items-center gap-2">
                   ${lastResultData.marathon ? `<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs">${escapeHTML(item.subtestCode)}</span>` : ""}
                   <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs">No. ${item.number}</span>
+                  ${difficultyBadge}
                   <span class="text-xs font-semibold text-slate-500">${escapeHTML(q.category || q.topic || "")}</span>
                 </div>
                 ${badgeMap[item.status]}

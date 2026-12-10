@@ -122,7 +122,7 @@ test("service worker precaches all app-shell assets and every browser JavaScript
   await installServiceWorker(harness);
 
   assert.ok(harness.cacheCalls.addAll.includes("./index.html"));
-  assert.match(serviceWorkerSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v1\.1\.1`;/);
+  assert.match(serviceWorkerSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v1\.1\.2`;/);
   assert.ok(harness.cacheCalls.addAll.includes("./manifest.json"));
   assert.ok(harness.cacheCalls.addAll.includes("./js/scoring.js"));
   for (const asset of harness.cacheCalls.addAll) {
