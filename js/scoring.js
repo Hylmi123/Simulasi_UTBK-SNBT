@@ -36,6 +36,42 @@
     return { ...parameters, c };
   }
 
+  function getDifficultyMeta(question) {
+    const levelValue = question?.difficultyLevel ?? question?.level ??
+      (Number.isInteger(question?.difficulty) ? question.difficulty : null);
+    const explicitLevel = Number.isInteger(levelValue) && levelValue >= 1 && levelValue <= 5
+      ? levelValue
+      : null;
+    const explicitB = Number.isFinite(question?.b) ? question.b : null;
+    let starCount;
+    if (explicitLevel !== null) {
+      starCount = explicitLevel;
+    } else if (explicitB !== null) {
+      starCount = Math.max(1, Math.min(5, Math.round(1 + (Math.max(-2, Math.min(2, explicitB)) + 2))));
+    } else {
+      starCount = { easy: 2, medium: 3, hard: 5 }[question?.difficulty] || 3;
+    }
+
+    const inferredDifficulty = starCount <= 2 ? "easy" : starCount === 3 ? "medium" : "hard";
+    const parameters = getIRTParameters({
+      ...question,
+      difficulty: explicitLevel !== null || typeof question?.difficulty !== "string"
+        ? inferredDifficulty
+        : question.difficulty
+    });
+    if (explicitB !== null) parameters.b = explicitB;
+    else if (explicitLevel !== null) {
+      parameters.b = { 1: -2, 2: -1.2, 3: 0, 4: 0.7, 5: 1.35 }[explicitLevel];
+    }
+
+    return {
+      starCount,
+      starText: `${"★".repeat(starCount)}${"☆".repeat(5 - starCount)}`,
+      label: starCount <= 2 ? "Mudah" : starCount === 3 ? "Sedang" : "HOTS",
+      ...parameters
+    };
+  }
+
   function probability3PL(theta, parameters) {
     const exponent = Math.max(-700, Math.min(700, -1.7 * parameters.a * (theta - parameters.b)));
     return parameters.c + ((1 - parameters.c) / (1 + Math.exp(exponent)));
@@ -295,6 +331,7 @@
     estimateIRTAbility,
     evaluateChallengeDuel,
     getAbilityCategory,
+    getDifficultyMeta,
     getDifficultyWeight,
     getIRTParameters,
     parseChallengeParams,
