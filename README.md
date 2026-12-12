@@ -113,7 +113,11 @@ Bank soal berada di direktori `js/` dan dimuat oleh `index.html` sebelum logika 
 Materi di `js/materi.js` mencakup rangkuman serta contoh soal terapan dan pembahasan untuk tiap subtes. Muat seluruh modul data sebelum logika aplikasi. Perubahan pada file-file tersebut akan dipublikasikan bersama situs GitHub Pages.
 
 ### 3. Lingkungan Pengembangan & Pengujian
-Gunakan **Node.js 18.18 atau lebih baru** dan npm. Aplikasi tidak memerlukan proses build atau berkas environment khusus; dependensi QA dikunci di `package-lock.json`. Setelah clone, jalankan:
+Gunakan **Node.js 18.18 atau lebih baru** dan npm untuk lint serta unit test.
+Pemeriksaan lengkap `npm run validate`, termasuk ambang coverage bawaan Node,
+memerlukan **Node.js 22.9 atau lebih baru**. Aplikasi tidak memerlukan proses
+build atau berkas environment khusus; dependensi QA dikunci di `package-lock.json`.
+Setelah clone, jalankan:
 
 ```bash
 npm ci
@@ -122,7 +126,11 @@ npm run lint
 npm run validate
 ```
 
-`npm test` menjalankan tes bawaan Node.js untuk generator dan bank soal, `npm run lint` memeriksa JavaScript dengan ESLint, dan `npm run validate` menjalankan keduanya. CI GitHub menjalankan instalasi terkunci, lint, dan tes pada setiap push ke `main` serta pull request menuju `main`.
+`npm test` menjalankan tes bawaan Node.js untuk generator dan bank soal,
+`npm run lint` memeriksa JavaScript dengan ESLint, dan `npm run validate`
+menjalankan keduanya beserta coverage minimum 80%. CI GitHub menjalankan lint dan
+tes pada Node.js 18, 20, dan 22; coverage dan audit dependensi dijalankan pada
+Node.js 22.
 
 ### 4. Pemasangan & Penggunaan Offline
 Buka situs melalui HTTPS GitHub Pages saat online. Indikator **Offline Ready** muncul setelah service worker aktif dan app shell tersimpan di cache; jika sedang tanpa jaringan, indikator berubah menjadi **Mode Offline**. Gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Paket soal dan JavaScript lokal tersedia dari cache untuk penggunaan offline. Tautan tantangan memakai parameter `subtest`, `week`, dan parameter `target` opsional, misalnya `?subtest=PU&week=minggu2&target=820`.

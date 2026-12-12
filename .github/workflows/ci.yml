@@ -34,7 +34,12 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Lint JavaScript
-        run: npm run lint
-      - name: Run automated tests
-        run: npm test
+      - name: Run lint and tests on Node.js 18 and 20
+        if: matrix.node-version != 22
+        run: npm run lint && npm test
+      - name: Run full validation including coverage
+        if: matrix.node-version == 22
+        run: npm run validate
+      - name: Audit dependencies
+        if: matrix.node-version == 22
+        run: npm audit --audit-level=high

@@ -9,7 +9,8 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
-    "validate": "npm run lint && npm test"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=80 tests/**/*.test.js",
+    "validate": "npm run lint && npm test && npm run test:coverage"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
