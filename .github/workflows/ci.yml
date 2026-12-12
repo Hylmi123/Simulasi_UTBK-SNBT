@@ -28,7 +28,7 @@ jobs:
           # Fetch the branch or PR merge ref by name instead of the event SHA.
           ref: ${{ github.ref }}
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
