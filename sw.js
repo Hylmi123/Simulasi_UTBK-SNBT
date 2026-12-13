@@ -1,8 +1,9 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.1.2`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.3.0`;
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./css/styles.css",
   "./manifest.json",
   "./icons/utbk-192.svg",
   "./icons/utbk-512.svg",
@@ -19,7 +20,12 @@ const APP_SHELL = [
   "./js/soal-minggu2.js",
   "./js/soal-minggu3.js",
   "./js/soal-minggu4.js",
-  "./js/scoring.js"
+  "./js/scoring.js",
+  "./js/errors.js",
+  "./js/schema-validator.js",
+  "./js/app.js",
+  "./js/ui-exam.js",
+  "./js/ui-duel.js"
 ];
 const EXTERNAL_SHELL = ["https://cdn.tailwindcss.com/"];
 

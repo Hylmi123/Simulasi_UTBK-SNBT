@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
+const { ScoringValidationError } = require("../js/errors.js");
 const {
   buildChallengeUrl,
   calculateIRTScore,
@@ -38,6 +39,14 @@ test("3PL item parameters follow difficulty and question type", () => {
   assert.deepEqual(getIRTParameters({ difficulty: "medium", type: "complex_table" }), {
     a: 1.15, b: 0, c: 0
   });
+  assert.deepEqual(getIRTParameters({
+    difficulty: "medium",
+    type: "short_answer",
+    a: 1.7,
+    b: 2,
+    c: 0.1
+  }), { a: 1.7, b: 2, c: 0.1 });
+  assert.throws(() => getIRTParameters({ difficulty: "hard", a: -1 }), ScoringValidationError);
 });
 
 test("difficulty metadata maps standard IRT difficulties to transparent star badges", () => {
@@ -125,7 +134,10 @@ test("EAP estimation converges for zero and full scores and remains on the repor
   assert.ok(full.score >= 200 && full.score <= 1000);
   assert.ok(full.theta > zero.theta);
   assert.equal(estimateIRTAbility([]).score, 550);
-  assert.throws(() => calculateIRTScore(null), /array/);
+  assert.throws(() => calculateIRTScore(null), (error) =>
+    error instanceof ScoringValidationError && /array/.test(error.message)
+  );
+  assert.throws(() => estimateIRTAbility([{ questionObj: { difficulty: "easy" }, status: "ungraded" }]), ScoringValidationError);
 });
 
 test("3PL EAP remains finite for long all-correct and all-wrong sessions", () => {
@@ -204,10 +216,12 @@ test("challenge URL creation rejects invalid package and target score values", (
 });
 
 test("scoring helpers expose a browser global for the static application", () => {
-  const source = fs.readFileSync(path.join(__dirname, "..", "js", "scoring.js"), "utf8");
+  const scripts = ["errors.js", "schema-validator.js", "scoring.js"];
   const context = { window: {} };
-
-  vm.runInNewContext(source, context);
+  for (const script of scripts) {
+    const source = fs.readFileSync(path.join(__dirname, "..", "js", script), "utf8");
+    vm.runInNewContext(source, context, { filename: script });
+  }
 
   assert.equal(typeof context.window.UTBKScoring.calculateIRTScore, "function");
   assert.equal(typeof context.window.UTBKScoring.parseChallengeUrl, "function");

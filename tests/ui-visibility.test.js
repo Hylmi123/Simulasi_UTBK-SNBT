@@ -4,6 +4,8 @@ const path = require("node:path");
 const test = require("node:test");
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+const style = fs.readFileSync(path.join(__dirname, "..", "css", "styles.css"), "utf8");
+const examScript = fs.readFileSync(path.join(__dirname, "..", "js", "ui-exam.js"), "utf8");
 
 function classForId(id) {
   const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -12,8 +14,6 @@ function classForId(id) {
 }
 
 test("hidden utility is the last CSS rule and always overrides display utilities", () => {
-  const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1];
-  assert.ok(style, "Expected inline stylesheet");
   assert.match(style, /\.hidden\s*,\s*\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}\s*$/);
 });
 
@@ -39,7 +39,6 @@ test("secondary screens, conditional banners, and overlays start hidden", () => 
 });
 
 test("dark theme defines the requested high-contrast palette and readable controls", () => {
-  const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
   assert.match(style, /body\.dark-mode\s*\{[^}]*background-color:\s*#09111e/s);
   assert.match(style, /body\.dark-mode \.bg-white[^}]*background-color:\s*#111c33\s*!important/s);
   assert.match(style, /body\.dark-mode \.text-slate-900[^}]*color:\s*#f8fafc\s*!important/s);
@@ -53,8 +52,8 @@ test("dark theme defines the requested high-contrast palette and readable contro
   assert.match(style, /body\.dark-mode \.bg-indigo-600:hover[\s\S]*?background-color:\s*#1d4ed8\s*!important/s);
   assert.match(style, /html,\s*body\s*\{[^}]*background-color:\s*#f0f6ff/s);
   assert.match(style, /body:not\(\.dark-mode\) \[class\*="border-slate-"\][\s\S]*?border-color:\s*#bfdbfe\s*!important/s);
-  assert.match(html, /#screen-home > header[\s\S]*?bg-\[#1e3a8a\][\s\S]*?text-white/);
-  assert.match(html, /#screen-exam[\s\S]*?bg-\[#0b192c\]/);
+  assert.match(style, /#screen-home > header[\s\S]*?background-color:\s*#1e3a8a/);
+  assert.match(style, /#screen-exam > header\s*\{[^}]*background-color:\s*#0b192c/);
 });
 
 test("bookmark and result-filter counters have no leading space before zero", () => {
@@ -77,7 +76,6 @@ test("reading font control exists only inside the exam screen and layout clips h
   const examEnd = html.indexOf('id="screen-result"');
   const controlPosition = html.indexOf('id="reading-font-exam"');
   assert.ok(controlPosition > examStart && controlPosition < examEnd);
-  const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
   assert.match(style, /html,\s*body\s*\{[^}]*max-width:\s*100%;[^}]*overflow-x:\s*hidden;/s);
   assert.match(style, /body\.dark-mode #exam-q-topic\s*\{[^}]*background-color:\s*#172554\s*!important;[^}]*color:\s*#e0f2fe\s*!important/s);
 });
@@ -93,13 +91,13 @@ test("homepage includes four usage steps and three simulation-mode controls", ()
 
 test("exam and result review show difficulty stars with transparent IRT parameters", () => {
   assert.match(html, /id="exam-difficulty-badge"[^>]*class="difficulty-badge/);
-  assert.match(html, /function renderDifficultyBadge\(question, id = ""\)/);
-  assert.match(html, /window\.UTBKScoring\.getDifficultyMeta\(question\)/);
-  assert.match(html, /\$\{difficultyBadge\}/);
-  assert.match(html, /difficulty-stars/);
-  assert.match(html, /\.difficulty-easy\s*\{[^}]*#e0f2fe/s);
-  assert.match(html, /\.difficulty-medium\s*\{[^}]*#fef3c7/s);
-  assert.match(html, /\.difficulty-hard\s*\{[^}]*#f43f5e/s);
+  assert.match(examScript, /function renderDifficultyBadge\(question, id = ""\)/);
+  assert.match(examScript, /window\.UTBKScoring\.getDifficultyMeta\(question\)/);
+  assert.match(examScript, /\$\{difficultyBadge\}/);
+  assert.match(examScript, /difficulty-stars/);
+  assert.match(style, /\.difficulty-easy\s*\{[^}]*#e0f2fe/s);
+  assert.match(style, /\.difficulty-medium\s*\{[^}]*#fef3c7/s);
+  assert.match(style, /\.difficulty-hard\s*\{[^}]*#f43f5e/s);
 });
 
 test("simulation modes and material action are concise, clear interactive controls", () => {
@@ -116,17 +114,48 @@ test("simulation modes and material action are concise, clear interactive contro
   }
   assert.match(html, /class="material-action[^"]*"[\s\S]*?material-action-arrow[^>]*>→/);
   assert.doesNotMatch(html, /Gunakan Mode Standar CBT untuk melatih/);
-  const subtestDescriptions = [...html.matchAll(/description:\s*"([^"]+)"/g)].map((match) => match[1]);
+  const appScript = fs.readFileSync(path.join(__dirname, "..", "js", "app.js"), "utf8");
+  const subtestDescriptions = [...appScript.matchAll(/description:\s*"([^"]+)"/g)].map((match) => match[1]);
   assert.equal(subtestDescriptions.length, 7);
   assert.ok(subtestDescriptions.every((description) => description.split(/\s+/).length <= 12));
 });
 
 test("mobile question navigation uses two columns with the next button beside previous", () => {
-  const style = html.match(/<style>([\s\S]*?)<\/style>/i)?.[1] || "";
   assert.match(style, /\.exam-question-navigation\s*\{[^}]*grid-template-columns:\s*1fr auto 1fr/s);
   assert.match(style, /@media\s*\(max-width:\s*600px\)\s*\{[\s\S]*?\.exam-question-navigation\s*\{[^}]*grid-template-columns:\s*1fr 1fr/s);
   assert.match(style, /#btn-next-q\s*\{[^}]*grid-column:\s*2;[^}]*grid-row:\s*1/s);
   assert.match(style, /#btn-clear-answer\s*\{[^}]*grid-column:\s*1\s*\/\s*-1;[^}]*grid-row:\s*2/s);
   assert.match(html, /id="exam-question-navigation" class="exam-question-navigation/);
   assert.match(html, /id="btn-clear-answer"/);
+});
+
+test("index is a compact semantic shell that loads the extracted application modules", () => {
+  assert.ok(html.split(/\r?\n/).length < 600, "index.html must stay below 600 lines");
+  assert.match(html, /<link rel="stylesheet" href="\.\/css\/styles\.css"/);
+  const modulePaths = [
+    "js/errors.js",
+    "js/schema-validator.js",
+    "js/materi.js",
+    "js/soal-generator.js",
+    "js/soal-minggu2.js",
+    "js/soal-minggu3.js",
+    "js/soal-minggu4.js",
+    "js/scoring.js",
+    "js/app.js",
+    "js/ui-exam.js",
+    "js/ui-duel.js"
+  ];
+  const scriptPaths = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((match) => match[1]);
+  for (const modulePath of modulePaths) {
+    assert.equal(scriptPaths.filter((path) => path === modulePath).length, 1, `${modulePath} must load exactly once`);
+    assert.ok(html.includes(`<script src="${modulePath}"></script>`), `${modulePath} must load as a separate script`);
+  }
+  assert.ok(scriptPaths.indexOf("js/errors.js") < scriptPaths.indexOf("js/schema-validator.js"));
+  assert.ok(scriptPaths.indexOf("js/schema-validator.js") < scriptPaths.indexOf("js/soal-generator.js"));
+  assert.ok(scriptPaths.indexOf("js/soal-generator.js") < scriptPaths.indexOf("js/soal-minggu2.js"));
+  assert.ok(scriptPaths.indexOf("js/soal-minggu4.js") < scriptPaths.indexOf("js/scoring.js"));
+  assert.ok(scriptPaths.indexOf("js/scoring.js") < scriptPaths.indexOf("js/app.js"));
+  assert.ok(scriptPaths.indexOf("js/app.js") < scriptPaths.indexOf("js/ui-exam.js"));
+  assert.ok(scriptPaths.indexOf("js/ui-exam.js") < scriptPaths.indexOf("js/ui-duel.js"));
+  assert.doesNotMatch(html, /<script>\s*(?:const|let|function|async function)\b/);
 });

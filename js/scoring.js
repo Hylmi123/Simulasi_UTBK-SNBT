@@ -1,6 +1,14 @@
 /** 3PL ability scoring and shareable challenge URL helpers. */
 (() => {
   const target = typeof window !== "undefined" ? window : globalThis;
+  const schemaValidator = target.UTBKSchemaValidator ||
+    (typeof require === "function" ? require("./schema-validator.js") : null);
+  const errorTypes = target.UTBKErrors ||
+    (typeof require === "function" ? require("./errors.js") : null);
+  if (!schemaValidator || !errorTypes) {
+    throw new Error("Error dan schema validator harus dimuat sebelum scoring.js.");
+  }
+  const { ScoringValidationError } = errorTypes;
   const VALID_SUBTESTS = new Set(["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"]);
   const VALID_WEEKS = new Set(["minggu1", "minggu2", "minggu3", "minggu4"]);
   const VALID_CHALLENGE_SUBTESTS = new Set([...VALID_SUBTESTS, "RANDOM"]);
@@ -24,16 +32,20 @@
 
   function getIRTParameters(question) {
     const difficulty = question?.difficulty;
-    const parameters = {
+    const defaults = {
       easy: { a: 0.85, b: -1.2 },
       medium: { a: 1.15, b: 0 },
       hard: { a: 1.45, b: 1.35 }
     }[difficulty] || { a: 1.15, b: 0 };
     const type = question?.type || "pg";
-    const c = type === "pg" && (question?.options?.length === 5 || !question?.options)
+    const defaultC = type === "pg" && (question?.options?.length === 5 || !question?.options)
       ? 0.2
       : 0;
-    return { ...parameters, c };
+    return schemaValidator.validateIRTParameters({
+      a: question?.a ?? defaults.a,
+      b: question?.b ?? defaults.b,
+      c: question?.c ?? defaultC
+    });
   }
 
   function getDifficultyMeta(question) {
@@ -79,8 +91,18 @@
 
   function estimateIRTAbility(items) {
     if (!Array.isArray(items)) {
-      throw new TypeError("Daftar jawaban harus berupa array.");
+      throw new ScoringValidationError("Daftar jawaban harus berupa array.", {
+        details: { path: "items", value: items }
+      });
     }
+    items.forEach((item, index) => {
+      if (!item || typeof item !== "object" ||
+        !["correct", "wrong", "empty"].includes(item.status)) {
+        throw new ScoringValidationError("Status jawaban untuk estimasi IRT tidak valid.", {
+          details: { path: `items[${index}].status`, value: item?.status }
+        });
+      }
+    });
     if (items.length === 0) {
       return { theta: 0, score: 550, category: "Belum cukup data" };
     }
@@ -115,7 +137,11 @@
   }
 
   function getAbilityCategory(theta) {
-    if (!Number.isFinite(theta)) throw new TypeError("Estimasi kemampuan harus berupa angka.");
+    if (!Number.isFinite(theta)) {
+      throw new ScoringValidationError("Estimasi kemampuan harus berupa angka.", {
+        details: { path: "theta", value: theta }
+      });
+    }
     if (theta >= 1.5) return "Kemampuan sangat tinggi";
     if (theta >= 0.5) return "Kemampuan tinggi";
     if (theta >= -0.5) return "Kemampuan menengah";

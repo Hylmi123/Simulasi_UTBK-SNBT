@@ -21,6 +21,67 @@ export default [
     }
   },
   {
+    files: ["js/app.js"],
+    languageOptions: {
+      globals: {
+        getSessionQuestions: "readonly",
+        readChallengeFromUrl: "readonly",
+        renderHomeChallengeBanner: "readonly"
+      }
+    }
+  },
+  {
+    files: ["js/ui-exam.js"],
+    languageOptions: {
+      globals: {
+        MARATHON_CODES: "readonly",
+        MARATHON_DURATIONS: "readonly",
+        SUBTEST_META: "readonly",
+        StorageEngine: "readonly",
+        applyUIPreferences: "readonly",
+        bankSoal: "readonly",
+        closeAllModals: "readonly",
+        currentResultFilter: "writable",
+        currentSubtestCode: "writable",
+        currentWeekKey: "writable",
+        db: "writable",
+        describeChallengeSubtest: "readonly",
+        examInterval: "writable",
+        formatWeekLabel: "readonly",
+        isExamPaused: "writable",
+        lastResultData: "writable",
+        materiSubtes: "readonly",
+        openComingSoonModal: "readonly",
+        openMateriScreen: "readonly",
+        renderDuelResultsCard: "readonly",
+        selectedTimerMode: "writable",
+        showScreen: "readonly",
+        showToast: "readonly"
+      }
+    }
+  },
+  {
+    files: ["js/ui-duel.js"],
+    languageOptions: {
+      globals: {
+        SUBTEST_META: "readonly",
+        StorageEngine: "readonly",
+        bankSoal: "readonly",
+        challengeContext: "writable",
+        closeAllModals: "readonly",
+        currentSubtestCode: "writable",
+        currentWeekKey: "writable",
+        db: "writable",
+        escapeHTML: "readonly",
+        lastResultData: "writable",
+        launchExamWorkspace: "readonly",
+        selectedTimerMode: "writable",
+        showToast: "readonly",
+        startExam: "readonly"
+      }
+    }
+  },
+  {
     files: ["tests/**/*.js"],
     languageOptions: {
       sourceType: "commonjs",

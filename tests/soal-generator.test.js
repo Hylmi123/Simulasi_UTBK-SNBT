@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
+const { QuestionSchemaError } = require("../js/errors.js");
 const { createWeek, makeQuestion } = require("../js/soal-generator.js");
 
 const validOptions = ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D", "Pilihan E"];
@@ -28,7 +29,9 @@ test("makeQuestion rejects invalid option sets", () => {
   for (const options of [null, [], ["A", "B", "C", "D"], ["A", "B", "C", "D", "D"], ["A", "B", "C", "D", ""]]) {
     const args = [...validQuestionArguments];
     args[6] = options;
-    assert.throws(() => makeQuestion(...args), /Format pilihan tidak valid/);
+    assert.throws(() => makeQuestion(...args), (error) =>
+      error instanceof QuestionSchemaError && /Format pilihan tidak valid/.test(error.message)
+    );
   }
 });
 
@@ -36,13 +39,17 @@ test("makeQuestion rejects answers outside the zero-based option range", () => {
   for (const answer of [-1, 5, 1.5, "2"]) {
     const args = [...validQuestionArguments];
     args[7] = answer;
-    assert.throws(() => makeQuestion(...args), /Indeks jawaban tidak valid/);
+    assert.throws(() => makeQuestion(...args), (error) =>
+      error instanceof QuestionSchemaError && /Indeks jawaban tidak valid/.test(error.message)
+    );
   }
 });
 
 test("createWeek rejects unsupported week numbers", () => {
   for (const week of [1, 0, 5, "2"]) {
-    assert.throws(() => createWeek(week), /tidak didukung/);
+    assert.throws(() => createWeek(week), (error) =>
+      error instanceof QuestionSchemaError && /tidak didukung/.test(error.message)
+    );
   }
 });
 
