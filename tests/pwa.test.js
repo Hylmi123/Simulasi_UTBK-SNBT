@@ -7,6 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const origin = "https://utbk.example.test";
 const serviceWorkerSource = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+const appScript = fs.readFileSync(path.join(root, "js", "app.js"), "utf8");
 
 function createServiceWorkerHarness() {
   const handlers = new Map();
@@ -98,8 +99,8 @@ test("PWA manifest is installable and references existing local icons", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
   assert.match(html, /id="offline-status-badge" role="status" aria-live="polite"/);
-  assert.match(html, /function updateOfflineStatus\(/);
-  assert.match(html, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/);
+  assert.match(appScript, /function updateOfflineStatus\(/);
+  assert.match(appScript, /navigator\.serviceWorker\.register\("\.\/sw\.js"\)/);
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.start_url, "./");
   assert.equal(manifest.scope, "./");
@@ -122,9 +123,11 @@ test("service worker precaches all app-shell assets and every browser JavaScript
   await installServiceWorker(harness);
 
   assert.ok(harness.cacheCalls.addAll.includes("./index.html"));
-  assert.match(serviceWorkerSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v1\.1\.2`;/);
+  assert.match(serviceWorkerSource, /const CACHE_NAME = `\$\{CACHE_PREFIX\}v1\.3\.0`;/);
   assert.ok(harness.cacheCalls.addAll.includes("./manifest.json"));
   assert.ok(harness.cacheCalls.addAll.includes("./js/scoring.js"));
+  assert.ok(harness.cacheCalls.addAll.includes("./css/styles.css"));
+  assert.ok(harness.cacheCalls.addAll.includes("./js/schema-validator.js"));
   for (const asset of harness.cacheCalls.addAll) {
     if (!asset.startsWith("./")) continue;
     const localPath = path.join(root, asset === "./" ? "index.html" : asset.slice(2));

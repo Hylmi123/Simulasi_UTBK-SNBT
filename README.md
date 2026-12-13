@@ -37,7 +37,9 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ## 📂 Struktur Repositori
 
 ```text
-├── index.html          # UI, CSS, renderer soal, timer, dan analitik
+├── index.html          # Shell HTML semantik (<600 baris)
+├── css/
+│   └── styles.css      # Tema, komponen visual, dan layout responsif
 ├── manifest.json       # Metadata aplikasi terpasang
 ├── sw.js               # Cache app shell, paket soal, dan fallback offline
 ├── icons/
@@ -46,7 +48,12 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 ├── js/
 │   ├── materi.js          # Materi dan contoh terapan tujuh subtes
 │   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
-│   ├── scoring.js         # Skor berbobot kesulitan dan parser tautan tantangan
+│   ├── errors.js          # Error bertipe untuk boundary aplikasi
+│   ├── schema-validator.js # Validator soal, IRT, sesi, dan payload skor
+│   ├── scoring.js         # Skor IRT dan parser tautan tantangan
+│   ├── app.js             # Storage, state bersama, navigasi, dan beranda
+│   ├── ui-exam.js         # Sesi ujian, timer, renderer, dan evaluasi
+│   ├── ui-duel.js         # Builder duel dan tautan tantangan
 │   ├── soal-minggu1.js    # Aggregator CommonJS untuk paket Minggu 1
 │   ├── minggu1/
 │   │   ├── pu.js          # Bank soal PU Minggu 1
@@ -63,7 +70,8 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 │   ├── bank-soal.test.js       # Kuota, skema, dan kompatibilitas bank soal
 │   ├── pwa.test.js             # Manifest, app-shell cache, dan strategi offline
 │   ├── soal-generator.test.js  # Validasi pembentuk soal
-│   └── scoring.test.js         # Skor berbobot dan tautan tantangan
+│   ├── scoring.test.js         # Skor IRT dan tautan tantangan
+│   └── schema-validator.test.js # Boundary schema dan error bertipe
 ├── .github/
 │   ├── agents/utbk-architect.agent.md # Panduan agent repositori
 │   └── workflows/ci.yml               # Lint dan tes otomatis
@@ -75,10 +83,15 @@ Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaSc
 
 ## 🧩 Arsitektur & Urutan Pemuatan Modul
 
-`index.html` tetap menjadi aplikasi statis utama dan memuat berkas JavaScript sebagai skrip klasik berurutan. Data soal dan materi tersedia di global browser sebelum logika UI dijalankan:
+`index.html` berisi markup semantik dan memuat CSS serta JavaScript sebagai
+skrip klasik berurutan. Error dan validator dimuat sebelum generator; seluruh
+data tersedia sebelum modul UI menginisialisasi halaman:
 
 ```text
 index.html
+├── css/styles.css        → tema dan layout responsif
+├── js/errors.js          → window.UTBKErrors
+├── js/schema-validator.js → window.UTBKSchemaValidator
 ├── js/materi.js          → window.materiSubtes
 ├── js/minggu1/pu.js      ┐
 ├── js/minggu1/ppu.js     │
@@ -92,13 +105,21 @@ index.html
 ├── js/soal-minggu3.js    → menambahkan paket minggu 3
 ├── js/soal-minggu4.js    → menambahkan paket minggu 4
 ├── js/scoring.js         → window.UTBKScoring (skor dan URL tantangan)
-└── skrip aplikasi inline → StorageEngine, navigasi, timer, renderer, dan evaluasi
+├── js/app.js             → StorageEngine, state, navigasi, dan beranda
+├── js/ui-exam.js         → timer, sesi ujian, renderer, dan evaluasi
+└── js/ui-duel.js         → UI duel dan deep link tantangan
 
 manifest.json → nama, ikon, dan pengaturan aplikasi terpasang
 sw.js         → cache aset aplikasi dan fallback navigasi offline
 ```
 
-Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu 2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip klasik. `js/scoring.js` memusatkan kalkulasi skor latihan berbobot dan validasi parameter tautan agar dapat diuji otomatis tanpa dependensi browser.
+Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh
+modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu
+2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian
+Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip
+klasik. `js/schema-validator.js` menjaga boundary bentuk soal, parameter IRT,
+sesi, dan payload skor. `js/scoring.js` memusatkan perhitungan IRT dan validasi
+tautan tantangan agar dapat diuji tanpa dependensi browser.
 
 ---
 

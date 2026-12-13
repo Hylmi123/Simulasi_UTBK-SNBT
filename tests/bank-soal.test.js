@@ -3,9 +3,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
+const { validateQuestion } = require("../js/schema-validator.js");
 
 const expectedCounts = { PU: 35, PPU: 20, PBM: 20, PK: 20, LBI: 30, LBE: 20, PM: 20 };
 const browserScriptFiles = [
+  "errors.js",
+  "schema-validator.js",
   "minggu1/pu.js",
   "minggu1/ppu.js",
   "minggu1/pbm.js",
@@ -28,6 +31,10 @@ function assertQuestionBank(bank) {
       assert.equal(questions.length, expectedCount, `${subtestCode} ${weekKey} count`);
 
       for (const [index, question] of questions.entries()) {
+        assert.strictEqual(
+          validateQuestion(question, { path: `${subtestCode}.${weekKey}[${index}]` }),
+          question
+        );
         assert.equal(question.no, index + 1, `${subtestCode} ${weekKey} question number`);
         assert.ok(question.category, `${subtestCode} ${weekKey} category`);
         assert.ok(question.stimulus, `${subtestCode} ${weekKey} stimulus`);

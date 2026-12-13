@@ -1,22 +1,17 @@
 /** Shared builders for the weekly HOTS question banks. */
 (() => {
   const target = typeof window !== "undefined" ? window : globalThis;
+  const schemaValidator = target.UTBKSchemaValidator ||
+    (typeof require === "function" ? require("./schema-validator.js") : null);
+  const errorTypes = target.UTBKErrors ||
+    (typeof require === "function" ? require("./errors.js") : null);
+  if (!schemaValidator || !errorTypes) {
+    throw new Error("UTBKErrors dan UTBKSchemaValidator harus dimuat sebelum soal-generator.js.");
+  }
   const CODES = ["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"];
 
   function makeQuestion(code, week, no, category, stimulus, question, options, answer, explanation) {
-    if (
-      !Array.isArray(options) ||
-      options.length !== 5 ||
-      options.some((option) => typeof option !== "string" || option.trim() === "") ||
-      new Set(options).size !== 5
-    ) {
-      throw new Error(`Format pilihan tidak valid untuk ${code}-W${week}-${no}.`);
-    }
-    if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) {
-      throw new Error(`Indeks jawaban tidak valid untuk ${code}-W${week}-${no}.`);
-    }
-
-    return {
+    const item = {
       no,
       type: "pg",
       difficulty: no % 3 === 0 ? "hard" : no % 3 === 2 ? "medium" : "easy",
@@ -29,6 +24,7 @@
       id: `${code}-W${week}-${String(no).padStart(2, "0")}`,
       topic: category
     };
+    return schemaValidator.validateQuestion(item, { path: `${code}-W${week}-${no}` });
   }
 
   function numericChoices(value, step = 1, suffix = "") {
@@ -464,7 +460,11 @@
   }
 
   function createWeek(week) {
-    if (![2, 3, 4].includes(week)) throw new Error(`Minggu ${week} tidak didukung.`);
+    if (![2, 3, 4].includes(week)) {
+      throw new errorTypes.QuestionSchemaError(`Minggu ${week} tidak didukung.`, {
+        details: { path: "week", value: week }
+      });
+    }
     const result = {
       PU: makePU(week),
       PPU: makePPU(week),
@@ -505,8 +505,14 @@
     const expected = { PU: 35, PPU: 20, PBM: 20, PK: 20, LBI: 30, LBE: 20, PM: 20 };
     for (const code of CODES) {
       if (result[code].length !== expected[code]) {
-        throw new Error(`${code} Minggu ${week} berisi ${result[code].length}, seharusnya ${expected[code]} soal.`);
+        throw new errorTypes.QuestionSchemaError(
+          `${code} Minggu ${week} berisi ${result[code].length}, seharusnya ${expected[code]} soal.`,
+          { details: { path: `${code}.minggu${week}`, expected: expected[code], actual: result[code].length } }
+        );
       }
+      result[code].forEach((question, index) =>
+        schemaValidator.validateQuestion(question, { path: `${code}.minggu${week}[${index}]` })
+      );
     }
     return result;
   }
