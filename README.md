@@ -1,171 +1,108 @@
-# 🎓 Portal Simulasi UTBK-SNBT Lengkap — 7 Subtes Resmi SNPMB
+# Portal Simulasi UTBK-SNBT
 
-Aplikasi web latihan dan simulasi **UTBK-SNBT** berbasis HTML5, CSS3, dan JavaScript murni yang dirancang untuk latihan bertahap setiap minggu sesuai kerangka resmi (**Framework**) SNPMB.
+Portal belajar mandiri untuk berlatih tujuh subtes UTBK-SNBT melalui paket mingguan, materi ringkas, dan simulasi yang dapat disesuaikan. Aplikasi statis ini menggunakan JavaScript modular, validasi skema, dan penyimpanan lokal agar tetap ringan untuk GitHub Pages.
 
-🌐 **Akses Live Website:** `https://hylmi123.github.io/Simulasi_UTBK-SNBT/`
+[![CI Workflow](https://github.com/Hylmi123/Simulasi_UTBK-SNBT/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hylmi123/Simulasi_UTBK-SNBT/actions/workflows/ci.yml)
+![Release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-2563eb)
+![Node.js 18.18+](https://img.shields.io/badge/Node.js-18.18%2B-339933?logo=node.js&logoColor=white)
+![PWA Ready](https://img.shields.io/badge/PWA-Ready-2563eb?logo=pwa&logoColor=white)
 
----
+**[Buka Live Demo](https://hylmi123.github.io/Simulasi_UTBK-SNBT/)**
 
-## ✨ Fitur Utama
+## Fitur Utama v1.3.0
 
-- **7 Subtes Resmi UTBK-SNBT Lengkap (660 Soal HOTS untuk empat minggu):**
-  1. **Penalaran Umum (PU)** — 35 Soal | 30 Menit
-  2. **Pengetahuan dan Pemahaman Umum (PPU)** — 20 Soal | 15 Menit
-  3. **Pemahaman Bacaan dan Menulis (PBM)** — 20 Soal | 25 Menit
-  4. **Pengetahuan Kuantitatif (PK)** — 20 Soal | 20 Menit
-  5. **Literasi dalam Bahasa Indonesia (LBI)** — 30 Soal | 42,5 Menit
-  6. **Literasi dalam Bahasa Inggris (LBE)** — 20 Soal | 20 Menit
-  7. **Penalaran Matematika (PM)** — 20 Soal | 42,5 Menit
-- **Sistem Latihan Bertahap Mingguan (Minggu 1 – Minggu 4):** Latihan terstruktur setiap minggu untuk memantau konsistensi belajar.
-- **Halaman Materi & Rumus Inti per Subtes:** Rangkuman konsep kunci, kaidah kebahasaan, rumus cepat kuantitatif, dan strategi pengerjaan sebelum memulai latihan.
-- **Penyimpanan Otomatis Permanen (*Auto-Save*):** Nama peserta, skor tertinggi mingguan, grafik tren nilai, soal tertandai (*bookmark*), dan sesi ujian aktif tersimpan otomatis menggunakan kombinasi **HTTP Cookie (365 hari)**, **`localStorage`**, dan **`window.name`**.
-- **Dua Mode Pengerjaan:**
-  - ⏱ **Mode Tryout Berwaktu:** Simulasi tekanan waktu standar UTBK lengkap dengan fitur Jeda (*Pause*).
-  - 🌿 **Mode Santai Tanpa Timer:** Fokus pendalaman konsep tanpa batas waktu.
-- **Full Tryout Marathon (195 Menit):** Tujuh subtes berjalan berurutan memakai alokasi waktu resmi, tanpa jeda atau akses kembali ke subtes sebelumnya; jawaban tersimpan dan perpindahan berlangsung otomatis.
-- **Variasi Bentuk Soal:** Renderer mendukung pilihan ganda, tabel pilihan majemuk benar/salah, dan isian singkat.
-- **Diagnostik Topik:** Hasil menampilkan hingga tiga kategori dengan persentase kesalahan tertinggi dan tautan ke materi subtes terkait.
-- **Aksesibilitas Bacaan:** Preferensi mode gelap dan ukuran stimulus Normal, Besar, atau Ekstra Besar disimpan di peramban.
-- **Skor berbobot kesulitan:** Estimasi skala 200–1000 menghitung proporsi bobot jawaban benar dengan bobot mudah 1, sedang 1,5, dan sulit 2; skor ini merupakan estimasi latihan, bukan hasil kalibrasi psikometrik resmi.
-- **Tantang Teman:** Bagikan tautan dari kartu rapor yang berisi subtes, minggu, dan target skor berbobot (200–1000); tautan paket tanpa target juga tersedia.
-- **PWA & mode offline:** Pasang aplikasi dari peramban; setelah aset berhasil dicache saat online, halaman dan bank soal dapat digunakan tanpa koneksi.
-- **Evaluasi & Pembahasan Lengkap:** Menampilkan skor skala 100, estimasi skor berbobot (200–1000), analisis performa per kategori materi, pembahasan detail setiap soal, **Kartu Rapor Siap Salin**, serta fitur **Cetak / Simpan PDF Pembahasan**.
-- **Bookmark Soal Sulit:** Menyimpan soal-soal penting dari tiap minggu untuk diulas kembali kapan saja.
+- **Bank soal terstruktur — 660 soal HOTS.** Empat paket mingguan mencakup tujuh subtes resmi SNPMB: Penalaran Umum (PU), Pengetahuan dan Pemahaman Umum (PPU), Pemahaman Bacaan dan Menulis (PBM), Pengetahuan Kuantitatif (PK), Literasi dalam Bahasa Indonesia (LBI), Literasi dalam Bahasa Inggris (LBE), dan Penalaran Matematika (PM). Setiap subtes dilengkapi rangkuman materi serta trik cepat.
+- **Pemodelan psikometri IRT 3PL.** Respons soal diolah dengan model *Three-Parameter Logistic* untuk mengestimasi kemampuan (θ), lalu disajikan pada skala 200–1000. Lencana 1–5 bintang menampilkan tingkat kesulitan dan parameter b agar bobot soal terlihat.
+- **Tiga mode simulasi dan Full Tryout Marathon.** Mode CBT menggunakan timer resmi, Mode Santai tanpa batas waktu, dan Mode Paket Latihan menampilkan pembahasan instan per soal. Marathon 195 menit menjalankan tujuh subtes berurutan dengan *blocking time* dan perpindahan otomatis.
+- **Duel tantangan dan diagnostik topik.** Bagikan tantangan berisi paket dengan pemilihan soal deterministik berbasis *seed*. Kartu hasil merangkum tiga topik dengan persentase kesalahan tertinggi.
+- **Mobile-first dan PWA offline.** Antarmuka fokus biru menyediakan Dark Mode, Light Mode, dan pengaturan ukuran bacaan. Service Worker menyimpan aset aplikasi agar dapat dipasang dan digunakan offline setelah aset berhasil dicache.
 
----
-
-## 📂 Struktur Repositori
+## Arsitektur dan Struktur Direktori
 
 ```text
-├── index.html          # Shell HTML semantik (<600 baris)
+.
+├── index.html                    # Shell HTML dan urutan pemuatan aplikasi
 ├── css/
-│   └── styles.css      # Tema, komponen visual, dan layout responsif
-├── manifest.json       # Metadata aplikasi terpasang
-├── sw.js               # Cache app shell, paket soal, dan fallback offline
-├── icons/
-│   ├── utbk-192.svg    # Ikon aplikasi
-│   └── utbk-512.svg    # Ikon aplikasi resolusi tinggi
+│   └── styles.css                # Tema, komponen, dan tata letak responsif
 ├── js/
-│   ├── materi.js          # Materi dan contoh terapan tujuh subtes
-│   ├── soal-generator.js  # Pembentuk dan pemeriksa skema soal HOTS
-│   ├── errors.js          # Error bertipe untuk boundary aplikasi
-│   ├── schema-validator.js # Validator soal, IRT, sesi, dan payload skor
-│   ├── scoring.js         # Skor IRT dan parser tautan tantangan
-│   ├── app.js             # Storage, state bersama, navigasi, dan beranda
-│   ├── ui-exam.js         # Sesi ujian, timer, renderer, dan evaluasi
-│   ├── ui-duel.js         # Builder duel dan tautan tantangan
-│   ├── soal-minggu1.js    # Aggregator CommonJS untuk paket Minggu 1
+│   ├── app.js                    # StorageEngine, state, navigasi, beranda
+│   ├── ui-exam.js                # Sesi ujian, timer, renderer, evaluasi
+│   ├── ui-duel.js                # Builder duel dan tautan tantangan
+│   ├── scoring.js                # Perhitungan IRT 3PL dan helper tantangan
+│   ├── schema-validator.js       # Validasi soal, IRT, sesi, dan payload skor
+│   ├── errors.js                 # Kelas error bertipe
+│   ├── soal-generator.js         # Pabrik soal dan paket mingguan
+│   ├── materi.js                 # Materi dan rangkuman tujuh subtes
 │   ├── minggu1/
-│   │   ├── pu.js          # Bank soal PU Minggu 1
-│   │   ├── ppu.js         # Bank soal PPU Minggu 1
-│   │   ├── pbm.js         # Bank soal PBM Minggu 1
-│   │   ├── pk.js          # Bank soal PK Minggu 1
-│   │   ├── lbi.js         # Bank soal LBI Minggu 1
-│   │   ├── lbe.js         # Bank soal LBE Minggu 1
-│   │   └── pm.js          # Bank soal PM Minggu 1
-│   ├── soal-minggu2.js    # Bank soal Minggu 2
-│   ├── soal-minggu3.js    # Bank soal Minggu 3
-│   └── soal-minggu4.js    # Bank soal Minggu 4
+│   │   ├── pu.js
+│   │   ├── ppu.js
+│   │   ├── pbm.js
+│   │   ├── pk.js
+│   │   ├── lbi.js
+│   │   ├── lbe.js
+│   │   └── pm.js                 # Bank soal Minggu 1 per subtes
+│   ├── soal-minggu1.js           # Aggregator bank Minggu 1 untuk CommonJS
+│   ├── soal-minggu2.js           # Bank soal Minggu 2
+│   ├── soal-minggu3.js           # Bank soal Minggu 3
+│   └── soal-minggu4.js           # Bank soal Minggu 4
 ├── tests/
-│   ├── bank-soal.test.js       # Kuota, skema, dan kompatibilitas bank soal
-│   ├── pwa.test.js             # Manifest, app-shell cache, dan strategi offline
-│   ├── soal-generator.test.js  # Validasi pembentuk soal
-│   ├── scoring.test.js         # Skor IRT dan tautan tantangan
-│   └── schema-validator.test.js # Boundary schema dan error bertipe
+│   ├── bank-soal.test.js
+│   ├── pwa.test.js
+│   ├── schema-validator.test.js
+│   ├── scoring.test.js
+│   ├── soal-generator.test.js
+│   └── ui-visibility.test.js
 ├── .github/
-│   ├── agents/utbk-architect.agent.md # Panduan agent repositori
-│   └── workflows/ci.yml               # Lint dan tes otomatis
-├── package.json         # Perintah QA dan dependensi pengembangan
-├── package-lock.json    # Versi dependensi yang terkunci
-├── eslint.config.mjs    # Aturan lint untuk browser dan Node.js
-└── README.md           # Dokumentasi proyek
+│   ├── workflows/ci.yml          # Lint, test, coverage, dan audit dependensi
+│   └── dependabot.yml            # Pembaruan dependensi terjadwal
+├── package.json
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── README.md
 ```
 
-## 🧩 Arsitektur & Urutan Pemuatan Modul
+### Tanggung jawab modul
 
-`index.html` berisi markup semantik dan memuat CSS serta JavaScript sebagai
-skrip klasik berurutan. Error dan validator dimuat sebelum generator; seluruh
-data tersedia sebelum modul UI menginisialisasi halaman:
+UI dipisahkan dari data, perhitungan skor, dan validasi: `app.js` mengelola state bersama dan penyimpanan; `ui-exam.js` menangani simulasi serta hasil; `ui-duel.js` membangun tantangan; dan `scoring.js` memusatkan logika IRT. `schema-validator.js` menjadi batas validasi untuk soal, parameter IRT, sesi, dan payload skor, sementara `errors.js` menyediakan error bertipe dengan kode dan detail. Skrip browser dimuat berurutan sebagai skrip klasik dari `index.html`; aset lokal juga dicantumkan dalam app shell Service Worker.
 
-```text
-index.html
-├── css/styles.css        → tema dan layout responsif
-├── js/errors.js          → window.UTBKErrors
-├── js/schema-validator.js → window.UTBKSchemaValidator
-├── js/materi.js          → window.materiSubtes
-├── js/minggu1/pu.js      ┐
-├── js/minggu1/ppu.js     │
-├── js/minggu1/pbm.js     │ → melengkapi window.bankSoal untuk minggu 1
-├── js/minggu1/pk.js      │
-├── js/minggu1/lbi.js     │
-├── js/minggu1/lbe.js     │
-├── js/minggu1/pm.js      ┘
-├── js/soal-generator.js  → window.UTBKSoalFactory
-├── js/soal-minggu2.js    → menambahkan paket minggu 2
-├── js/soal-minggu3.js    → menambahkan paket minggu 3
-├── js/soal-minggu4.js    → menambahkan paket minggu 4
-├── js/scoring.js         → window.UTBKScoring (skor dan URL tantangan)
-├── js/app.js             → StorageEngine, state, navigasi, dan beranda
-├── js/ui-exam.js         → timer, sesi ujian, renderer, dan evaluasi
-└── js/ui-duel.js         → UI duel dan deep link tantangan
+`StorageEngine` menyimpan profil, skor per subtes dan minggu, bookmark, serta sesi aktif melalui `localStorage`, cookie satu tahun, dan cadangan `window.name`. Mekanisme berlapis ini mempertahankan progres lokal tanpa membutuhkan backend.
 
-manifest.json → nama, ikon, dan pengaturan aplikasi terpasang
-sw.js         → cache aset aplikasi dan fallback navigasi offline
-```
+## Fresh Clone Quickstart
 
-Urutan pada diagram mengikuti tag `<script>` di bagian bawah `index.html`; tujuh
-modul Minggu 1 membentuk `window.bankSoal` sebelum generator dan paket minggu
-2–4 diproses. `js/soal-minggu1.js` menjadi aggregator CommonJS untuk pengujian
-Node.js, sedangkan pemuatan situs memakai modul subtes langsung sebagai skrip
-klasik. `js/schema-validator.js` menjaga boundary bentuk soal, parameter IRT,
-sesi, dan payload skor. `js/scoring.js` memusatkan perhitungan IRT dan validasi
-tautan tantangan agar dapat diuji tanpa dependensi browser.
-
----
-
-## 🚀 Cara Menjalankan & Memperbarui Soal
-
-### 1. Menjalankan Secara Lokal
-Unduh atau *clone* repositori ini, lalu buka file `index.html` langsung menggunakan peramban (*browser*) modern seperti Google Chrome, Microsoft Edge, Safari, atau Firefox.
-
-### 2. Menambahkan Paket Soal Minggu Berikutnya
-Bank soal berada di direktori `js/` dan dimuat oleh `index.html` sebelum logika aplikasi. Setiap paket berisi jumlah soal sesuai proporsi tujuh subtes: PU 35, PPU 20, PBM 20, PK 20, LBI 30, LBE 20, dan PM 20. Modul generator membentuk soal ke format yang digunakan aplikasi; file mingguan menentukan paket yang dimuat.
-
-Materi di `js/materi.js` mencakup rangkuman serta contoh soal terapan dan pembahasan untuk tiap subtes. Muat seluruh modul data sebelum logika aplikasi. Perubahan pada file-file tersebut akan dipublikasikan bersama situs GitHub Pages.
-
-### 3. Lingkungan Pengembangan & Pengujian
-Gunakan **Node.js 18.18 atau lebih baru** dan npm untuk lint serta unit test.
-Pemeriksaan lengkap `npm run validate`, termasuk ambang coverage bawaan Node,
-memerlukan **Node.js 22.9 atau lebih baru**. Aplikasi tidak memerlukan proses
-build atau berkas environment khusus; dependensi QA dikunci di `package-lock.json`.
-Setelah clone, jalankan:
+Persyaratan: Git, npm, dan Node.js 18.18 atau lebih baru untuk lint serta unit test. Pemeriksaan coverage bawaan Node.js memerlukan Node.js 22.9 atau lebih baru.
 
 ```bash
-npm ci
-npm test
+git clone https://github.com/Hylmi123/Simulasi_UTBK-SNBT.git
+cd Simulasi_UTBK-SNBT
+npm install
+```
+
+Untuk menjalankan aplikasi lewat server lokal (direkomendasikan untuk pengujian Service Worker/PWA):
+
+```bash
+python3 -m http.server 8000
+```
+
+Buka `http://localhost:8000` di peramban. Jalankan quality gates berikut dari direktori proyek:
+
+```bash
 npm run lint
+npm run test:coverage
 npm run validate
 ```
 
-`npm test` menjalankan tes bawaan Node.js untuk generator dan bank soal,
-`npm run lint` memeriksa JavaScript dengan ESLint, dan `npm run validate`
-menjalankan keduanya beserta coverage minimum 80%. CI GitHub menjalankan lint dan
-tes pada Node.js 18, 20, dan 22; coverage dan audit dependensi dijalankan pada
-Node.js 22.
+`test:coverage` menetapkan ambang cakupan baris minimal 80%. `npm run validate` menjalankan lint, semua unit test, dan pemeriksaan coverage. CI menguji lint serta unit test pada Node.js 18, 20, dan 22; validasi penuh termasuk coverage dan `npm audit --audit-level=high` dijalankan dengan Node.js 22.
 
-### 4. Pemasangan & Penggunaan Offline
-Buka situs melalui HTTPS GitHub Pages saat online. Indikator **Offline Ready** muncul setelah service worker aktif dan app shell tersimpan di cache; jika sedang tanpa jaringan, indikator berubah menjadi **Mode Offline**. Gunakan tombol **Install Aplikasi** jika ditawarkan peramban, atau pilih **Tambahkan ke layar utama** dari menu peramban. Paket soal dan JavaScript lokal tersedia dari cache untuk penggunaan offline. Tautan tantangan memakai parameter `subtest`, `week`, dan parameter `target` opsional, misalnya `?subtest=PU&week=minggu2&target=820`.
+## Roadmap dan Tata Kelola
 
----
+Sebelum pengembangan backend Fase 3, rilis v1.3.0 memusatkan perubahan pada modularisasi UI, validasi skema, dan fondasi engineering. Tahapan pengembangan berikutnya:
 
-## 🛠️ Teknologi yang Digunakan
+- **Fase 3 — REST API Server:** endpoint tervalidasi untuk kesehatan layanan, pengiriman skor, dan leaderboard.
+- **Fase 4 — Global Leaderboard:** peringkat nasional dan validasi kewajaran skor di server.
+- **Fase 5 — Duel 1v1 Real-Time:** room pertandingan, sinkronisasi progres, dan penetapan pemenang.
 
-- **HTML5 & CSS3** (Desain responsif untuk desktop dan perangkat seluler)
-- **Vanilla JavaScript (ES6+)** (Tanpa ketergantungan *framework* eksternal sehingga ringan)
-- **Web Storage API & HTTP Cookies** (Penyimpanan progres belajar client-side secara otomatis)
+Kontribusi, setup pengembangan, standar bank soal, dan aturan pull request dijelaskan di [CONTRIBUTING.md](CONTRIBUTING.md). Riwayat versi tersedia di [CHANGELOG.md](CHANGELOG.md).
 
----
+## Lisensi
 
-## 📄 Lisensi
-
-Proyek ini dibuat untuk tujuan edukasi dan persiapan mandiri menghadapi seleksi UTBK-SNBT. Silakan digunakan dan dikembangkan lebih lanjut untuk kebutuhan belajar bersama.
+Proyek ini ditujukan untuk pembelajaran dan persiapan mandiri UTBK-SNBT. Lihat [LICENSE](LICENSE) untuk ketentuan penggunaan.
