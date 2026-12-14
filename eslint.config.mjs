@@ -95,6 +95,13 @@ export default [
     }
   },
   {
+    files: ["server/**/*.js"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: globals.node
+    }
+  },
+  {
     files: ["sw.js"],
     languageOptions: {
       sourceType: "script",

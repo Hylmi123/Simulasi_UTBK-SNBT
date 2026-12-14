@@ -760,12 +760,36 @@
     }
 
 
+    function queueScoreForSync(session, result, score, durationSeconds) {
+      if (session.challenge || !window.UTBKApiClient) return;
+      const payload = {
+        participantName: db.studentName.trim() || "Tamu Simulasi UTBK",
+        subtest: session.subtestCode,
+        week: session.weekKey,
+        irtScore: score.score,
+        theta: score.theta,
+        correctCount: result.correct,
+        totalQuestions: result.total,
+        durationSeconds
+      };
+      window.UTBKApiClient.submitScore(payload).catch((error) => {
+        console.error("Score sync queue rejected a completed local result:", error);
+      });
+    }
+
+
     function completeMarathonSegment() {
       const session = db.activeSession;
       if (!session?.marathon) return;
       const marathon = session.marathon;
       const result = gradeExamSession(session);
       const score = saveWeeklyScore(session.subtestCode, marathon.weekKey, result);
+      queueScoreForSync(
+        session,
+        result,
+        score,
+        MARATHON_DURATIONS[marathon.segmentIndex]
+      );
       marathon.results.push({
         subtestCode: session.subtestCode,
         ...result,
@@ -839,6 +863,7 @@
       const weightedScore = session.challenge?.type === "duel"
         ? ability.score
         : saveWeeklyScore(session.subtestCode, session.weekKey, result).score;
+      const sessionScore = { score: weightedScore, theta: ability.theta };
       const elapsedSeconds = session.challenge?.type === "duel" && session.challenge.config.mode === "timed"
         ? Math.max(0, session.challenge.config.count * 90 - session.remainingSeconds)
         : Math.max(0, Math.floor((Date.now() - session.startedAt) / 1000));
@@ -903,6 +928,7 @@
       // Hapus sesi aktif setelah dikumpulkan agar banner Beranda otomatis hilang
       db.activeSession = null;
       StorageEngine.save(db);
+      queueScoreForSync(session, result, sessionScore, elapsedSeconds);
 
       renderResultScreen();
       showScreen("screen-result");

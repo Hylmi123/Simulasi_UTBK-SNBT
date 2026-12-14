@@ -278,11 +278,88 @@
     return payload;
   }
 
+  function validateScoreSubmission(payload, { path = "scoreSubmission" } = {}) {
+    if (!isRecord(payload)) failScoring("Payload skor harus berupa objek.", path, { value: payload });
+    const allowedKeys = new Set([
+      "participantName",
+      "subtest",
+      "week",
+      "irtScore",
+      "theta",
+      "correctCount",
+      "totalQuestions",
+      "durationSeconds",
+      "id"
+    ]);
+    for (const key of Object.keys(payload)) {
+      if (!allowedKeys.has(key)) {
+        failScoring("Payload skor memuat properti yang tidak dikenal.", `${path}.${key}`, { key });
+      }
+    }
+    const requiredString = (key, maximumLength) => {
+      if (typeof payload[key] !== "string" ||
+        payload[key].trim().length === 0 ||
+        payload[key].trim().length > maximumLength) {
+        failScoring(`${key} harus berupa teks dengan panjang 1–${maximumLength} karakter.`, `${path}.${key}`, {
+          value: payload[key]
+        });
+      }
+      return payload[key].trim();
+    };
+
+    requiredString("participantName", 80);
+    if (!["PU", "PPU", "PBM", "PK", "LBI", "LBE", "PM"].includes(payload.subtest)) {
+      failScoring("Subtes skor tidak valid.", `${path}.subtest`, { value: payload.subtest });
+    }
+    if (!/^minggu[1-4]$/.test(payload.week)) {
+      failScoring("Paket skor harus berupa minggu1 sampai minggu4.", `${path}.week`, { value: payload.week });
+    }
+    if (!Number.isInteger(payload.irtScore) || payload.irtScore < 200 || payload.irtScore > 1000) {
+      failScoring("Skor IRT harus bilangan bulat pada rentang 200–1000.", `${path}.irtScore`, {
+        value: payload.irtScore
+      });
+    }
+    if (!Number.isFinite(payload.theta) || payload.theta < -4 || payload.theta > 4) {
+      failScoring("Estimasi theta harus berupa angka pada rentang -4 sampai 4.", `${path}.theta`, {
+        value: payload.theta
+      });
+    }
+    if (!Number.isInteger(payload.correctCount) || payload.correctCount < 0) {
+      failScoring("Jumlah jawaban benar harus berupa bilangan bulat nonnegatif.", `${path}.correctCount`, {
+        value: payload.correctCount
+      });
+    }
+    if (!Number.isInteger(payload.totalQuestions) ||
+      payload.totalQuestions < 1 ||
+      payload.correctCount > payload.totalQuestions) {
+      failScoring("Jumlah soal harus positif dan tidak kurang dari jawaban benar.", `${path}.totalQuestions`, {
+        correctCount: payload.correctCount,
+        value: payload.totalQuestions
+      });
+    }
+    if (!Number.isInteger(payload.durationSeconds) || payload.durationSeconds < 0) {
+      failScoring("Durasi harus berupa bilangan bulat nonnegatif.", `${path}.durationSeconds`, {
+        value: payload.durationSeconds
+      });
+    }
+    if (payload.id !== undefined && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.id)) {
+      failScoring("ID pengiriman skor harus berupa UUID.", `${path}.id`, { value: payload.id });
+    }
+
+    validateScorePayload({
+      weightedScore: payload.irtScore,
+      theta: payload.theta,
+      elapsedSeconds: payload.durationSeconds
+    }, { path });
+    return payload;
+  }
+
   const validator = {
     validateIRTParameters,
     validateQuestion,
     validateSession,
-    validateScorePayload
+    validateScorePayload,
+    validateScoreSubmission
   };
   target.UTBKSchemaValidator = validator;
   if (typeof module !== "undefined" && module.exports) module.exports = validator;

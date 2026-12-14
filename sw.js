@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "utbk-snbt-pwa-";
-const CACHE_NAME = `${CACHE_PREFIX}v1.3.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.4.0`;
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const APP_SHELL = [
   "./js/soal-minggu3.js",
   "./js/soal-minggu4.js",
   "./js/scoring.js",
+  "./js/api-client.js",
   "./js/errors.js",
   "./js/schema-validator.js",
   "./js/app.js",

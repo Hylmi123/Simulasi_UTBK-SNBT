@@ -11,6 +11,7 @@ const {
   validateIRTParameters,
   validateQuestion,
   validateScorePayload,
+  validateScoreSubmission,
   validateSession
 } = require("../js/schema-validator.js");
 
@@ -184,4 +185,32 @@ test("score payload validation enforces answer totals, score scale, and item sta
     ...validScore,
     items: [{ status: "ungraded" }]
   }), ScoringValidationError);
+});
+
+test("score submission validation requires a complete, bounded leaderboard record", () => {
+  const submission = {
+    participantName: "Peserta UTBK",
+    subtest: "PU",
+    week: "minggu1",
+    irtScore: 720,
+    theta: 1.2,
+    correctCount: 20,
+    totalQuestions: 35,
+    durationSeconds: 900
+  };
+  assert.strictEqual(validateScoreSubmission(submission), submission);
+  for (const invalid of [
+    { ...submission, participantName: " " },
+    { ...submission, subtest: "UNKNOWN" },
+    { ...submission, week: "minggu5" },
+    { ...submission, irtScore: 1001 },
+    { ...submission, theta: 5 },
+    { ...submission, correctCount: 36 },
+    { ...submission, totalQuestions: 0 },
+    { ...submission, durationSeconds: -1 },
+    { ...submission, id: "invalid" },
+    { ...submission, unexpected: true }
+  ]) {
+    assert.throws(() => validateScoreSubmission(invalid), ScoringValidationError);
+  }
 });

@@ -45,7 +45,14 @@ Portal belajar mandiri untuk berlatih tujuh subtes UTBK-SNBT melalui paket mingg
 │   ├── soal-minggu2.js           # Bank soal Minggu 2
 │   ├── soal-minggu3.js           # Bank soal Minggu 3
 │   └── soal-minggu4.js           # Bank soal Minggu 4
+├── server/
+│   ├── app.js                    # HTTP server, CORS, dan endpoint API
+│   ├── routes/scores.js          # Validasi skor dan leaderboard
+│   └── db/
+│       ├── repository.js         # Adapter memory/JSON dan kontrak adapter cloud
+│       └── schema.sql            # Skema SQL skor dan indeks leaderboard
 ├── tests/
+│   ├── api.test.js
 │   ├── bank-soal.test.js
 │   ├── pwa.test.js
 │   ├── schema-validator.test.js
@@ -56,6 +63,7 @@ Portal belajar mandiri untuk berlatih tujuh subtes UTBK-SNBT melalui paket mingg
 │   ├── workflows/ci.yml          # Lint, test, coverage, dan audit dependensi
 │   └── dependabot.yml            # Pembaruan dependensi terjadwal
 ├── package.json
+├── .env.example
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── README.md
@@ -77,7 +85,17 @@ cd Simulasi_UTBK-SNBT
 npm install
 ```
 
-Untuk menjalankan aplikasi lewat server lokal (direkomendasikan untuk pengujian Service Worker/PWA):
+Jalankan server REST backend secara lokal:
+
+```bash
+npm start
+```
+
+Server mendengarkan pada `http://localhost:3000` secara default. `PORT` dan `CORS_ORIGIN` dapat diberikan sebagai environment variables saat deploy. Salin `.env.example` sebagai referensi konfigurasi; Node.js standar tidak memuat file `.env` secara otomatis. Tanpa database eksternal, skor API disimpan di `server/data/scores.json`; set `SCORE_STORAGE=memory` untuk penyimpanan in-memory. Untuk memakai `DATABASE_URL`, sediakan modul adapter melalui `DATABASE_ADAPTER_MODULE`; adapter harus menerapkan `initialize()`, `insertScore(score)`, dan `listScores(filters)`. Driver Turso/PostgreSQL tidak disertakan.
+
+Endpoint tersedia di `GET /api/health`, `POST /api/scores`, dan `GET /api/leaderboard?subtest=PU&week=minggu1&limit=20`. Klien browser tetap menyimpan skor di perangkat dan mengantrekannya untuk sinkronisasi saat endpoint API tersedia.
+
+Untuk menjalankan aplikasi web lewat server lokal (direkomendasikan untuk pengujian Service Worker/PWA):
 
 ```bash
 python3 -m http.server 8000
@@ -95,9 +113,8 @@ npm run validate
 
 ## Roadmap dan Tata Kelola
 
-Sebelum pengembangan backend Fase 3, rilis v1.3.0 memusatkan perubahan pada modularisasi UI, validasi skema, dan fondasi engineering. Tahapan pengembangan berikutnya:
+Fase 3 membangun REST API server, repository skor dengan penyimpanan JSON atau adapter eksternal, dan antrean sinkronisasi client offline-first. Tahapan pengembangan berikutnya:
 
-- **Fase 3 — REST API Server:** endpoint tervalidasi untuk kesehatan layanan, pengiriman skor, dan leaderboard.
 - **Fase 4 — Global Leaderboard:** peringkat nasional dan validasi kewajaran skor di server.
 - **Fase 5 — Duel 1v1 Real-Time:** room pertandingan, sinkronisasi progres, dan penetapan pemenang.
 
