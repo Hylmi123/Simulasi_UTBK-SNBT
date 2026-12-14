@@ -1,4 +1,4 @@
-/* exported MARATHON_CODES, MARATHON_DURATIONS, StorageEngine, confirmResetActiveSession, confirmResetAllHistory, currentResultFilter, currentWeekKey, handleStudentNameChange, installPortalApp, isExamPaused, lastResultData, openComingSoonModal, openMateriScreen, openResetHistoryModal, openResetSessionModal, removeBookmarkFromModal, setReadingFontSize, toggleDarkMode */
+/* exported MARATHON_CODES, MARATHON_DURATIONS, StorageEngine, confirmResetActiveSession, confirmResetAllHistory, currentResultFilter, currentWeekKey, handleApiEndpointChange, handleStudentNameChange, installPortalApp, isExamPaused, lastResultData, openComingSoonModal, openMateriScreen, openResetHistoryModal, openResetSessionModal, removeBookmarkFromModal, setReadingFontSize, toggleDarkMode */
 /**
      * 1. METADATA 7 SUBTES RESMI SNPMB UTBK-SNBT
      */
@@ -106,6 +106,8 @@
           },
           bookmarks: [], // Format elemen: "${subtestCode}::${weekKey}::${questionNumber}"
           activeSession: null,
+          apiBaseUrl: "",
+          pendingScores: [],
           updatedAt: Date.now()
         };
       },
@@ -213,6 +215,8 @@
           weeklyScores: Object.assign({}, base.weeklyScores, loaded.weeklyScores || {}),
           bookmarks: Array.isArray(loaded.bookmarks) ? loaded.bookmarks : [],
           activeSession: loaded.activeSession || null,
+          apiBaseUrl: typeof loaded.apiBaseUrl === "string" ? loaded.apiBaseUrl : "",
+          pendingScores: Array.isArray(loaded.pendingScores) ? loaded.pendingScores : [],
           updatedAt: loaded.updatedAt || Date.now()
         };
       },
@@ -601,6 +605,50 @@
     function handleStudentNameChange(val) {
       db.studentName = val;
       StorageEngine.save(db);
+    }
+
+
+    function configureApiClient() {
+      const apiClient = window.UTBKApiClient;
+      if (!apiClient) return;
+      apiClient.configure({
+        getBaseUrl: () => window.UTBK_API_BASE_URL || db.apiBaseUrl,
+        getQueue: () => db.pendingScores,
+        saveQueue: (pendingScores) => {
+          db.pendingScores = pendingScores;
+          StorageEngine.save(db);
+        },
+        validate: (payload) => window.UTBKSchemaValidator.validateScoreSubmission(payload)
+      });
+    }
+
+
+    function handleApiEndpointChange(value) {
+      const status = document.getElementById("api-endpoint-status");
+      const field = document.getElementById("api-endpoint-input");
+      const endpoint = String(value || "").trim();
+      if (endpoint) {
+        try {
+          window.UTBKApiClient.normalizeBaseUrl(endpoint);
+        } catch (error) {
+          if (status) status.textContent = error.message;
+          if (field) field.setAttribute("aria-invalid", "true");
+          return;
+        }
+      }
+
+      db.apiBaseUrl = endpoint ? window.UTBKApiClient.normalizeBaseUrl(endpoint) : "";
+      StorageEngine.save(db);
+      configureApiClient();
+      if (status) {
+        status.textContent = window.UTBK_API_BASE_URL
+          ? "Memakai endpoint yang dikonfigurasi untuk aplikasi."
+          : endpoint
+            ? "Skor tersimpan lokal dan akan disinkronkan saat server tersedia."
+            : "Sinkronisasi API nonaktif; skor tetap tersimpan di perangkat.";
+      }
+      if (field) field.removeAttribute("aria-invalid");
+      window.UTBKApiClient.flushQueue();
     }
 
 
@@ -1039,6 +1087,11 @@
      */
     document.addEventListener("DOMContentLoaded", () => {
       db = StorageEngine.load();
+      const apiEndpointInput = document.getElementById("api-endpoint-input");
+      if (apiEndpointInput) apiEndpointInput.value = db.apiBaseUrl;
+      configureApiClient();
+      window.addEventListener("online", () => window.UTBKApiClient?.flushQueue());
+      window.UTBKApiClient?.flushQueue();
       applyUIPreferences();
       installPortalServiceWorker();
       challengeContext = readChallengeFromUrl();

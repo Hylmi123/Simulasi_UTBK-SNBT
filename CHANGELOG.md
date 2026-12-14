@@ -3,6 +3,22 @@
 Riwayat perubahan penting Portal Simulasi UTBK-SNBT. Tanggal di bawah mengikuti
 tanggal publikasi rilis GitHub bila tersedia.
 
+## [1.4.0] — Dalam Pengembangan
+
+### Ditambahkan
+
+- REST API berbasis `node:http` untuk health check, pengiriman skor tervalidasi,
+  dan leaderboard dengan filter subtes/paket.
+- Repository skor mode memory atau JSON persisten, skema SQL, dan kontrak
+  adapter untuk integrasi database eksternal.
+- Antrean sinkronisasi offline-first pada client; skor tetap disimpan lokal saat
+  API belum dikonfigurasi atau tidak dapat dijangkau.
+- Konfigurasi endpoint API dari menu aplikasi dan skrip `npm start`.
+
+### Diperbaiki
+
+- Service Worker menggunakan cache `v1.4.0` dan memuat modul client API.
+
 ## [1.2.0] — 2026-12-10
 
 ### Ditambahkan

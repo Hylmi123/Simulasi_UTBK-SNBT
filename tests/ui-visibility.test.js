@@ -68,6 +68,8 @@ test("home settings are grouped under the responsive three-dot menu", () => {
   for (const id of ["student-name-input", "theme-toggle-home", "home-bookmark-count", "offline-status-badge", "save-status-badge"]) {
     assert.ok(html.slice(menuStart, menuEnd).includes(`id="${id}"`), `${id} must be part of the home menu`);
   }
+  assert.match(html, /id="api-endpoint-input"[^>]*onchange="handleApiEndpointChange\(this\.value\)"/);
+  assert.match(html, /id="api-endpoint-status"/);
 });
 
 test("reading font control exists only inside the exam screen and layout clips horizontal overflow", () => {
@@ -141,6 +143,7 @@ test("index is a compact semantic shell that loads the extracted application mod
     "js/soal-minggu3.js",
     "js/soal-minggu4.js",
     "js/scoring.js",
+    "js/api-client.js",
     "js/app.js",
     "js/ui-exam.js",
     "js/ui-duel.js"
@@ -154,6 +157,8 @@ test("index is a compact semantic shell that loads the extracted application mod
   assert.ok(scriptPaths.indexOf("js/schema-validator.js") < scriptPaths.indexOf("js/soal-generator.js"));
   assert.ok(scriptPaths.indexOf("js/soal-generator.js") < scriptPaths.indexOf("js/soal-minggu2.js"));
   assert.ok(scriptPaths.indexOf("js/soal-minggu4.js") < scriptPaths.indexOf("js/scoring.js"));
+  assert.ok(scriptPaths.indexOf("js/scoring.js") < scriptPaths.indexOf("js/api-client.js"));
+  assert.ok(scriptPaths.indexOf("js/api-client.js") < scriptPaths.indexOf("js/app.js"));
   assert.ok(scriptPaths.indexOf("js/scoring.js") < scriptPaths.indexOf("js/app.js"));
   assert.ok(scriptPaths.indexOf("js/app.js") < scriptPaths.indexOf("js/ui-exam.js"));
   assert.ok(scriptPaths.indexOf("js/ui-exam.js") < scriptPaths.indexOf("js/ui-duel.js"));
